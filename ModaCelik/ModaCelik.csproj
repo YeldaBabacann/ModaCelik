@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net6.0</TargetFramework>
+		<AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
+		<StartUrl>Index.html</StartUrl>
+		<OutputType>Exe</OutputType>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <Content Include="HomeController.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Include="wwwroot\index.html" />
+	  <None Include="wwwroot\rakipiskonto.html" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="wwwroot\images\logos\" />
+	  <Folder Include="wwwroot\images\banner\" />
+	  <Folder Include="wwwroot\fonts\" />
+	  <Folder Include="wwwroot\svg\" />
+	</ItemGroup>
+
+</Project>

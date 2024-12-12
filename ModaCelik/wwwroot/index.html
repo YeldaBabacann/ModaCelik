@@ -1,0 +1,740 @@
+﻿<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="multikart">
+    <meta name="keywords" content="multikart">
+    <meta name="author" content="multikart">
+    <link rel="icon" href="/images/vegetables-3/favicon.png" type="image/x-icon">
+    <link rel="shortcut icon" href="/images/vegetables-3/favicon.ico" type="image/x-icon">
+    <title>Moda Demir Çelik San. ve Tic. A.Ş.</title>
+
+    <!--Google font-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" type="text/css" href="/css/vendors/font-awesome.css">
+    <link rel="stylesheet" type="text/css" href="/css/vendors/remixicon.css">
+
+    <!-- Slick slider css -->
+    <link rel="stylesheet" type="text/css" href="/css/vendors/slick.css">
+
+    <!-- Animate icon -->
+    <link rel="stylesheet" type="text/css" href="css/vendors/animate.css">
+
+    <!-- Themify icon -->
+    <link rel="stylesheet" type="text/css" href="/css/vendors/themify-icons.css">
+
+    <!-- Bootstrap css -->
+    <link rel="stylesheet" type="text/css" href="/css/vendors/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css">
+
+    <!-- Theme css -->
+    <link rel="stylesheet" type="text/css" href="/css/style.css">
+    <style>
+        footer {
+            position: sticky;
+            bottom: 0;
+            width: 100%;
+            background-color: #f8f9fa;
+            padding: 20px 0;
+            z-index: 100;
+        }
+
+        /* Sayfanın içeriği kaydırılabilir olacak şekilde ayarlanacak */
+        .content-wrapper {
+            min-height: 100vh;
+            padding-bottom: 80px; /* Footer yüksekliği kadar boşluk bırak */
+        }
+
+        .footer-light {
+            background-color: black; /* Arka planı siyah yapar */
+            color: white; /* Yazı rengini beyaz yapar */
+            padding: 1px 0; /* Üst ve alt boşlukları daha da küçült */
+            height: auto; /* Yüksekliği içerik kadar yapar */
+        }
+
+        .section-b-space {
+            background-color: #FCF170; /* Beyaz kısmın arka planını sarı yapar */
+            padding: 5px 0; /* Üst ve alt boşlukları küçült */
+        }
+
+        .footer-light .container {
+            display: flex;
+            flex-direction: column; /* Elemanları dikeyde hizalar */
+            justify-content: center; /* Dikeyde ortalar */
+            align-items: center; /* Yatayda ortalar */
+            width: 100%; /* Container'ın tam genişlik almasını sağlar */
+        }
+
+        .footer-light .footer-theme {
+            display: flex;
+            justify-content: center; /* İçeriği yatayda ortalar */
+            flex-wrap: wrap; /* Mobil uyumlu olur */
+        }
+
+        .footer-light .footer-title h4, .footer-light .footer-content {
+            margin-bottom: 2px; /* Alt boşluğu daha da azalt */
+        }
+
+        .footer-light .contact-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+            .footer-light .contact-list li {
+                display: inline-block; /* Adresin tek satırda görünmesi için */
+                text-align: center; /* Yazıyı ortalar */
+                white-space: nowrap; /* Adresin tek satırda kalmasını sağlar */
+                font-size: 12px; /* Yazı boyutunu daha da küçült */
+                margin-bottom: -2px; /* Yazılar arasındaki boşluğu daha da daralt */
+            }
+
+                .footer-light .contact-list li i {
+                    margin-right: -2px; /* Simgeler ile metin arasına daha az boşluk ekler */
+                    font-size: 1px; /* Simgelerin boyutunu daha da küçült */
+                }
+
+        .contact-list {
+            display: flex;
+            flex-direction: column; /* Listeyi dikey yönde sıralar */
+            padding: 0;
+            list-style-type: none;
+        }
+
+            .contact-list li {
+                margin-bottom: 2px; /* Liste elemanları arasına daha küçük boşluk ekler */
+            }
+
+                .contact-list li.last-item {
+                    font-size: 0.7em; /* Yazı boyutunu %70'e indirir */
+                    margin-top: 3px; /* Üstten biraz boşluk bırakır */
+                }
+
+        section.section-b-space {
+            margin-bottom: 5px; /* Footer ile section arasında daha küçük boşluk bırakır */
+        }
+
+        footer.footer-light {
+            margin-top: 143px; /* Footer ile section arasında daha az boşluk bırakır */
+        }
+
+        .text-container {
+            display: flex;
+            justify-content: right;
+            align-items: center;
+            font-size: 12px; /* Metin boyutunu küçült */
+            color: #777777;
+            margin-left: 500px; /* Metni sağa kaydırır */
+        }
+
+        .dot {
+            margin: 0 5px;
+            font-size: 8px; /* Dots font boyutunu küçült */
+            color: #777777;
+        }
+
+        .vertical-line {
+            width: 1px; /* Çizginin genişliğini çok ince yap */
+            background-color: black; /* Çizginin rengini siyah yap */
+            height: 120px; /* Çizginin yüksekliğini ayarla */
+            margin: 0 auto; /* Ortala */
+        }
+
+        .pb-0 {
+            padding-bottom: 0; /* Alt boşluğu kaldır */
+        }
+
+        .banner-section .row {
+            gap: 20px; /* Öğeler arası boşluğu küçült */
+        }
+
+        .collection-banner img {
+            margin-top: 10px; /* Görseller arasında daha az boşluk bırak */
+        }
+
+
+    </style>
+
+
+</head>
+
+<body class="theme-color-3">
+
+
+    <!-- loader start -->
+    <div class="loader_skeleton" style="display: none;">
+        <header class="header-5 left-sidebar-header">
+        </header>
+        <div class="space_sm section-t-space">
+
+            <!-- Home slider -->
+            <section class="p-0 small-slider">
+                <div class="home-slider">
+                    <div class="home"></div>
+                </div>
+            </section>
+            <!-- Home slider end -->
+
+            <div class="container-fluid p-0-xl">
+
+                <!-- service section start -->
+                <section class="service-w-bg banner-padding">
+                    <div class="container-fluid">
+                        <div class="service p-0 ">
+                            <div class="row margin-default">
+                                <div class="col-lg-3 col-sm-6 service-block">
+                                    <div class="media">
+                                        <svg class="bg-white"></svg>
+                                        <div class="media-body">
+                                            <h4></h4>
+                                            <p></p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-sm-6 service-block">
+                                    <div class="media">
+                                        <svg class="bg-white"></svg>
+                                        <div class="media-body">
+                                            <h4></h4>
+                                            <p></p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-sm-6 service-block">
+                                    <div class="media">
+                                        <svg class="bg-white"></svg>
+                                        <div class="media-body">
+                                            <h4></h4>
+                                            <p></p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-sm-6 service-block">
+                                    <div class="media">
+                                        <svg class="bg-white"></svg>
+                                        <div class="media-body">
+                                            <h4></h4>
+                                            <p></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- service section end -->
+                <!-- Tab product -->
+                <section class="addtocart_count ratio_square bg-title wo-bg">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="title1">
+                                    <h4></h4>
+                                    <h2></h2>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="theme-tab">
+                                    <div class="tab-content-cls">
+                                        <div class="tab-content active default" style="display: block;">
+                                            <div class="five-product no-slider row">
+                                                <div class="product-box product-sm">
+                                                    <div class="img-wrapper"></div>
+                                                    <div class="product-detail">
+                                                        <h4></h4>
+                                                        <h5></h5>
+                                                        <h5 class="second"></h5>
+                                                    </div>
+                                                </div>
+                                                <div class="product-box product-sm">
+                                                    <div class="img-wrapper"></div>
+                                                    <div class="product-detail">
+                                                        <h4></h4>
+                                                        <h5></h5>
+                                                        <h5 class="second"></h5>
+                                                    </div>
+                                                </div>
+                                                <div class="product-box product-sm">
+                                                    <div class="img-wrapper"></div>
+                                                    <div class="product-detail">
+                                                        <h4></h4>
+                                                        <h5></h5>
+                                                        <h5 class="second"></h5>
+                                                    </div>
+                                                </div>
+                                                <div class="product-box product-sm">
+                                                    <div class="img-wrapper"></div>
+                                                    <div class="product-detail">
+                                                        <h4></h4>
+                                                        <h5></h5>
+                                                        <h5 class="second"></h5>
+                                                    </div>
+                                                </div>
+                                                <div class="product-box product-sm">
+                                                    <div class="img-wrapper"></div>
+                                                    <div class="product-detail">
+                                                        <h4></h4>
+                                                        <h5></h5>
+                                                        <h5 class="second"></h5>
+                                                    </div>
+                                                </div>
+                                                <div class="product-box product-sm">
+                                                    <div class="img-wrapper"></div>
+                                                    <div class="product-detail">
+                                                        <h4></h4>
+                                                        <h5></h5>
+                                                        <h5 class="second"></h5>
+                                                    </div>
+                                                </div>
+                                                <div class="product-box product-sm">
+                                                    <div class="img-wrapper"></div>
+                                                    <div class="product-detail">
+                                                        <h4></h4>
+                                                        <h5></h5>
+                                                        <h5 class="second"></h5>
+                                                    </div>
+                                                </div>
+                                                <div class="product-box product-sm">
+                                                    <div class="img-wrapper"></div>
+                                                    <div class="product-detail">
+                                                        <h4></h4>
+                                                        <h5></h5>
+                                                        <h5 class="second"></h5>
+                                                    </div>
+                                                </div>
+                                                <div class="product-box product-sm">
+                                                    <div class="img-wrapper"></div>
+                                                    <div class="product-detail">
+                                                        <h4></h4>
+                                                        <h5></h5>
+                                                        <h5 class="second"></h5>
+                                                    </div>
+                                                </div>
+                                                <div class="product-box product-sm">
+                                                    <div class="img-wrapper"></div>
+                                                    <div class="product-detail">
+                                                        <h4></h4>
+                                                        <h5></h5>
+                                                        <h5 class="second"></h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Tab product end -->
+
+            </div>
+
+        </div>
+    </div>
+    <!-- loader end -->
+    <!-- top header start -->
+    <header class="header-5 left-sidebar-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="main-menu">
+                        <div class="menu-left">
+                            <div class="navbar d-block d-xl-none">
+                                <a href="javascript:void(0)" id="toggle_sidebar-res">
+                                    <div class="bar-style">
+                                        <i class="ri-bar-chart-horizontal-line sidebar-bar"></i>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="brand-logo">
+                                <a href="/">
+                                    <img src="/images/moda_celik_logo.jpg" style="width: 100px; height: 73.4px; margin-top: -10px;" alt="">
+                                </a>
+                            </div>
+                            <div class="text-container">
+                                <span>Dikişli Tesisat Boruları</span>
+                                <span class="dot">&bull;</span>
+                                <span>Spiral Kaynaklı Borular</span>
+                                <span class="dot">&bull;</span>
+                                <span>Dikişsiz Borular</span>
+                            </div>
+
+                        </div>
+                        <div class="menu-right pull-right">
+
+                            <div>
+                                <div class="icon-nav">
+                                    <ul>
+                                        <li class="onhover-div mobile-setting">
+                                            <div><a href="javascript:void(0);" onclick="loadContent('hakkimizda')" style="color: black;">HAKKIMIZDA</a></div>
+                                        </li>
+
+                                        <li class="onhover-div mobile-setting">
+                                            <div><a href="javascript:void(0);" onclick="loadContent('iletisim')" style="color: black;">İLETİŞİM</a></div>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- top header end -->
+    <!-- left header start -->
+    <header class="left-header left-header-sm">
+        <div class="metro">
+            <div class="main-menu">
+                <div class="menu-left">
+                    <div class="sidenav svg-icon-menu">
+                        <nav>
+                            <div>
+                                <div class="sidebar-back text-start d-xl-none d-block"><i class="fa fa-angle-left pe-2"></i> GERİ DÖN</div>
+                            </div>
+                            <div class="left-sidebar_center">
+                                <ul id="sub-menu" class="sm pixelstrap sm-vertical" data-smartmenus-id="17325350710739585">
+                                    <li>
+                                        <a href="javascript:void(0);" onclick="loadContent('celikboru')"><img src="/svg/pipe.png" class="img-fluid me-2 rounded-0 rounded-0" alt="">Çelik Boru</a>
+
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0);" onclick="loadContent('profil')"><img src="/svg/pipe.png" class="img-fluid me-2 rounded-0 rounded-0" alt="">Profil</a>
+
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0);" onclick="loadContent('haddemamulleri')"><img src="/svg/pipe.png" class="img-fluid me-2 rounded-0 rounded-0" alt="">Hadde Mamülleri</a>
+
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0);" onclick="loadContent('fittings')"><img src="/svg/fittings.png" class="img-fluid me-2 rounded-0" alt="">Fittings</a>
+
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0);" onclick="loadContent('vana')"><img src="/svg/valve.png" class="img-fluid me-2 rounded-0" alt="">Vana</a>
+
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0);" onclick="loadContent('kelepce')"><img src="/svg/clamp.png" class="img-fluid me-2 rounded-0" alt="">Kelepçe</a>
+
+                                    </li>
+                                </ul>
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- left header end -->
+    <!-- section start -->
+    <div class="space_sm section-t-space">
+
+        <div class="container-fluid p-0-xl">
+            <div id="content">
+
+
+                <!-- service section start -->
+                <section class="service-w-bg banner-padding">
+                    <div class="container-fluid">
+                        <div class="service p-0 ">
+                            <div class="row margin-default">
+                                <div><center><img src="/images/modacelikgif.gif"></center></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- service section end -->
+                <!-- collection banner -->
+                <section class="pb-0 ratio2_1">
+                    <div class="banner-goggles ratio2_1 banner-section">
+                        <div class="container">
+                            <div class="row align-items-center justify-content-center text-center">
+                                <!-- Sol taraf -->
+                                <div class="col-md-5">
+                                    <a href="javascript:void(0);" onclick="loadContent('agirlikhesapla')" class="collection-banner" style="color: black; font-size: 20px;">
+                                        <div>Tesisat Borusu Ağırlık Hesaplama</div>
+                                        <img src="/images/banner/agirlik.png" class="img-fluid blur-up w-25 lazyloaded" alt="Ağırlık Hesaplama">
+                                    </a>
+                                </div>
+
+                                <!-- İnce dikey çizgi -->
+                                <div class="col-md-auto">
+                                    <div class="vertical-line"></div>
+                                </div>
+
+                                <!-- Sağ taraf -->
+                                <div class="col-md-5">
+                                  <!--  <a href="javascript:void(0);" onclick="loadContent('rakipiskonto')" class="collection-banner" style="color: black; font-size: 20px;"></a>-->
+                                        <div style="color: black; font-size: 20px;">Tesisat Borusu Rakip İskonto Karşılaştırma</div>
+                                        <img src="/images/cokyakinda.gif" style="width:200px;">
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+            <!-- collection banner end -->
+            <!-- footer -->
+            <footer class="footer-light">
+                <section class="section-b-space light-layout">
+                    <div class="container">
+                        <div class="row footer-theme partition-f">
+                            <div class="col-lg-4 col-md-6">
+                            </div>
+
+                            <div class="col">
+                                <div class="sub-title">
+                                    <div class="footer-content">
+                                        <ul class="contact-list">
+                                            <li>Kaynarca Mahallesi Sahil Bulvar Caddesi No:65 Pendik/İstanbul</li>
+                                            <li>Telefon: 0216 206 05 27</li>
+                                            <li>E-posta: <a href="iletisim.html" style="text-transform: lowercase;">info@modacelik.com</a></li>
+                                            <li class="last-item"> <b>©2024 Moda Demir Çelik San. ve Tic. A.Ş. | Tüm hakları saklıdır</b></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+            </footer>
+            <!-- footer end -->
+
+
+
+        </div>
+    </div>
+    <!-- section end -->
+    <!-- latest jquery-->
+    <script src="/js/jquery-3.3.1.min.js"></script>
+
+    <!-- portfolio js -->
+    <script src="/js/isotope.min.js"></script>
+    <script src="/js/main.js"></script>
+
+    <!-- menu js-->
+    <script src="/js/menu.js"></script>
+
+    <!-- lazyload js-->
+    <script src="/js/lazysizes.min.js"></script>
+
+    <!-- slick js-->
+    <script src="/js/slick.js"></script>
+    <script src="/js/slick-animation.min.js"></script>
+
+    <!-- Bootstrap js-->
+    <script src="/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Bootstrap Notification js-->
+    <script src="/js/bootstrap-notify.min.js"></script>
+
+    <!-- Theme js-->
+    <script src="/js/theme-setting.js"></script>
+    <script src="/js/script.js"></script>
+    <script src="/js/custom-slick-animated.js"></script>
+
+
+    <script>
+        $(window).on('load', function () {
+            setTimeout(function () {
+                $('#exampleModal').modal('show');
+            }, 2500);
+        });
+
+        function openSearch() {
+            document.getElementById("search-overlay").style.display = "block";
+        }
+
+        function closeSearch() {
+            document.getElementById("search-overlay").style.display = "none";
+        }
+
+        function loadContent(page) {
+            fetch(page + '.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('content').innerHTML = html;
+                })
+                .catch(error => {
+                    console.error('Bir hata oluştu: ', error);
+                    document.getElementById('content').innerHTML = "<p>İçerik yüklenirken bir sorun oluştu.</p>";
+                });
+        }
+
+        function calculateWeight(input) {
+            const row = input.closest('tr');
+            const weightKgm = parseFloat(row.querySelector('.weight-kgm').value) || 0;
+            const demandM = parseFloat(input.value) || 0;
+
+            const weightTon = ((weightKgm * demandM) / 1000).toFixed(3);
+            row.querySelector('.weight-ton').value = weightTon;
+
+            updateTotalWeight();
+        }
+
+        function updateTotalWeight() {
+            const weightTonInputs = document.querySelectorAll('.weight-ton');
+            let totalWeight = 0;
+
+            weightTonInputs.forEach(input => {
+                totalWeight += parseFloat(input.value) || 0;
+            });
+
+            document.getElementById('total-weight-ton').value = totalWeight.toFixed(3);
+        }
+
+        function calculateWeightForRow(input, callback) {
+            // Kullanıcıdan gelen değeri al ve baştaki/sondaki boşlukları temizle
+            let value = input.value.trim();
+
+            // Eğer değer boşsa, işlem yapma ve ağırlığı 0 olarak ayarla
+            if (value === "") {
+                const row = input.closest('tr');
+                row.querySelector('.weight-kgm').value = "0";
+                if (callback) callback(input);  // Callback'i çağır
+                return;
+            }
+
+            // Geçerli bir sayı olup olmadığını kontrol et
+            value = parseFloat(value);
+
+            // Eğer geçerli bir sayı değilse veya 3 ile 10 arasında değilse hata mesajı göster
+            if (isNaN(value) || value < 3 || value > 10) {
+                alert("Lütfen 3 ile 10 arasında bir ondalıklı sayı girin!");
+                if (callback) callback(input);  // Callback'i çağır
+                return;
+            }
+
+            // Satırı bul
+            const row = input.closest('tr');
+
+            // Dış çap (outer diameter) ve kalınlık (thickness) değerlerini al
+            const outerDiameter = parseFloat(row.querySelector('.outer-diameter').value) || 0;
+            const thickness = value || 0;
+
+            // Ağırlık hesaplaması
+            const weightKgm = ((outerDiameter - thickness) * thickness) / 40.55;
+
+            // Hesaplanan ağırlığı ilgili hücreye yaz
+            row.querySelector('.weight-kgm').value = weightKgm.toFixed(2);
+
+            if (callback) callback(input);  // Callback'i çağır
+        }
+
+        function calculateWeightBuyuk(input) {
+            const row = input.closest('tr');
+
+            // weight-kgm değerini al (NaN kontrolü yapılır)
+            const weightKgm = parseFloat(row.querySelector('.weight-kgm').value) || 0;
+
+            // demandM değerini al (NaN kontrolü yapılır)
+            const demandM = parseFloat(row.querySelector('.demand-m').value) || 0;
+
+            // Eğer hem weightKgm hem de demandM sıfırsa, weight-ton'u sıfır yap
+            if (weightKgm === 0 || demandM === 0) {
+                row.querySelector('.weight-ton').value = "0";
+                return;
+            }
+
+            // Ağırlığı ton cinsinden hesapla (kg -> ton dönüşümü)
+            const weightTon = (weightKgm * demandM) / 1000;
+
+            // Hesaplanan ağırlığı ilgili hücreye yaz
+            row.querySelector('.weight-ton').value = weightTon.toFixed(3); // 3 haneli virgüllü formatta
+            updateTotalWeightBuyuk(); // Toplam ağırlığı güncelle
+        }
+
+        function updateTotalWeightBuyuk() {
+            const weightTonInputs = document.querySelectorAll('.weight-ton');
+            let totalWeight = 0;
+
+            weightTonInputs.forEach(input => {
+                totalWeight += parseFloat(input.value) || 0; // NaN değeri sıfır olarak kabul edilir
+            });
+
+            document.getElementById('total-weight-tonBuyuk').value = totalWeight.toFixed(3); // 3 haneli virgüllü formatta
+        }
+
+
+
+        function calculateWeightDogalgaz(input) {
+            const row = input.closest('tr');
+            const weightKgm = parseFloat(row.querySelector('.weight-kgm').value) || 0;
+            const demandM = parseFloat(input.value) || 0;
+
+            const weightTon = roundTo((weightKgm * demandM) / 1000, 2);
+            row.querySelector('.weight-ton').value = weightTon;
+
+            updateTotalWeightDogalgaz();
+        }
+
+        function updateTotalWeightDogalgaz() {
+            const weightTonInputs = document.querySelectorAll('.weight-ton');
+            let totalWeight = 0;
+
+            weightTonInputs.forEach(input => {
+                totalWeight += parseFloat(input.value) || 0;
+            });
+
+            document.getElementById('total-weight-ton').value = roundTo(totalWeight, 2);
+        }
+
+        function roundTo(value, decimals) {
+            const factor = Math.pow(10, decimals);
+            return (Math.round(value * factor) / factor).toFixed(decimals);
+        }
+
+        
+
+
+
+
+        function submitData() {
+            const rows = document.querySelectorAll('tbody tr');
+            const data = [];
+
+            rows.forEach(row => {
+                const rowData = {
+                    dn: row.cells[0].innerText,
+                    inch: row.cells[1].querySelector('input').value,
+                    mm: row.cells[2].querySelector('input').value,
+                    thickness: row.cells[3].querySelector('input').value,
+                    weight_kgm: row.cells[4].querySelector('input').value,
+                    demand_m: row.cells[5].querySelector('input').value,
+                    weight_ton: row.cells[6].querySelector('input').value
+                };
+                data.push(rowData);
+            });
+
+            console.log(data);
+
+            fetch('/your-controller-method', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+                .then(response => response.json())
+                .then(result => {
+                    alert('Veri başarıyla gönderildi!');
+                })
+                .catch(error => {
+                    console.error('Hata:', error);
+                });
+        }
+    </script>
+
+
+</body>
+</html>

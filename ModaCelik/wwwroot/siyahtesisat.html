@@ -1,0 +1,89 @@
+﻿    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th, td {
+            border: 1px solid black;
+            text-align: center;
+            padding: 8px;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        input {
+            width: 80px;
+            text-align: center;
+        }
+    </style>
+
+    <h2>Boru Fiyat Tablosu</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>NO</th>
+                <th>BORU TİPİ</th>
+                <th>ÇAP (mm)</th>
+                <th>ET KAL (mm)</th>
+                <th>Brüt Fiyat (TL/m)</th>
+                <th>İskonto (%)</th>
+                <th>Net Fiyat (Borusan) (TL/m)</th>
+                <th>Çayırova: Net Fiyat (TL/m)</th>
+                <th>Çayırova: İskonto (%)</th>
+                <th>Tosçelik: Net Fiyat (TL/m)</th>
+                <th>Tosçelik: İskonto (%)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>DN 15 (1/2") SİYAH Düz Uçlu</td>
+                <td>21.3</td>
+                <td>2.60</td>
+                <td id="brut-price-1">49.44</td>
+                <td>
+                    <input type="number" id="borusan-discount-1" value="50" onchange="updateNetPrice(1)">
+                </td>
+                <td id="borusan-net-price-1">24.72</td>
+                <td id="cayirova-net-price-1">24.72</td>
+                <td id="cayirova-discount-1">50</td>
+                <td id="toscelik-net-price-1">24.72</td>
+                <td id="toscelik-discount-1">50</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        function updateNetPrice(row) {
+            // Brüt fiyat ve iskonto değerlerini al
+            const brutPrice = parseFloat(document.getElementById(`brut-price-${row}`).innerText);
+            const borusanDiscount = parseFloat(document.getElementById(`borusan-discount-${row}`).value) / 100;
+
+            // Borusan için Net Fiyatı Hesapla
+            const borusanNetPrice = brutPrice * (1 - borusanDiscount);
+            document.getElementById(`borusan-net-price-${row}`).innerText = borusanNetPrice.toFixed(2);
+
+            // Çayırova ve Tosçelik için Net Fiyatı Güncelle
+            document.getElementById(`cayirova-net-price-${row}`).innerText = borusanNetPrice.toFixed(2);
+            document.getElementById(`toscelik-net-price-${row}`).innerText = borusanNetPrice.toFixed(2);
+
+            // Çayırova ve Tosçelik için İskonto Hesapla
+            updateDiscount(row, "cayirova");
+            updateDiscount(row, "toscelik");
+        }
+
+        function updateDiscount(row, company) {
+            // Brüt fiyatı ve ilgili şirketin net fiyatını al
+            const brutPrice = parseFloat(document.getElementById(`brut-price-${row}`).innerText);
+            const netPrice = parseFloat(document.getElementById(`${company}-net-price-${row}`).innerText);
+
+            // İskonto hesapla
+            const discount = 100 * (1 - netPrice / brutPrice);
+
+            // İskonto değerini ilgili sütuna yaz
+            document.getElementById(`${company}-discount-${row}`).innerText = discount.toFixed(2);
+        }
+    </script>
