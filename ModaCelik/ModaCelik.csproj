@@ -5,6 +5,8 @@
 		<AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
 		<StartUrl>Index.html</StartUrl>
 		<OutputType>Exe</OutputType>
+		<UserSecretsId>b8e0d6c3-389b-4379-8385-8d44d0dc74a3</UserSecretsId>
+		<DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -21,6 +23,10 @@
 	  <Folder Include="wwwroot\images\banner\" />
 	  <Folder Include="wwwroot\fonts\" />
 	  <Folder Include="wwwroot\svg\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.21.0" />
 	</ItemGroup>
 
 </Project>
