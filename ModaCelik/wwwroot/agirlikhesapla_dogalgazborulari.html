@@ -1,0 +1,248 @@
+﻿<style>
+    footer.footer-light {
+        margin-top: 120px;
+        margin-bottom: 1px;
+    }
+
+    table {
+        font-size: 14px;
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px auto;
+    }
+
+    table, th, td {
+        border: 1px solid #ddd;
+        text-align: center;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+
+    th {
+        background-color: #FCF170;
+        color: black;
+    }
+
+    /* Mobil görünüm için scroll ve sütun genişlik optimizasyonu */
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch; /* Mobilde kaydırma deneyimini iyileştirir */
+    }
+
+    table {
+        min-width: 700px; /* Tablo genişliği korunur, küçük ekranlarda kaydırma sağlanır */
+    }
+
+    @media (max-width: 768px) {
+        .service img {
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 0 10px;
+        }
+
+        table {
+            font-size: 12px; /* Mobilde yazı boyutu küçültülür */
+        }
+
+        th, td {
+            padding: 5px; /* Hücre aralıkları azaltılır */
+        }
+
+        td input {
+            font-size: 11px; /* Giriş kutularındaki yazı boyutu küçültülür */
+            max-width: 50px; /* Mobilde giriş kutuları daraltılır */
+        }
+
+        th, td {
+            white-space: nowrap; /* Hücrelerdeki metni tek satırda tutar */
+        }
+
+        table {
+            min-width: auto; /* Tablo genişliğini otomatik ayarlar */
+        }
+    }
+</style>
+
+
+<section class="service-w-bg banner-padding">
+    <div class="container-fluid">
+        <div class="service p-0 ">
+            <div class="row margin-default">
+                <div><center><img src="/images/modacelikreklam.gif"></center></div>
+            </div>
+        </div>
+    </div>
+</section>
+<h3 style="text-align: center; margin-top:30px; color:black">Doğal Gaz Boruları</h3>
+<h4 style="text-align: center; margin-top:30px; color:black">ISO 3183</h4>
+
+<div class="table-container">
+    <form id="dataForm">
+        <table>
+            <thead>
+                <tr>
+                    <th>DN</th>
+                    <th>İnç</th>
+                    <th>mm</th>
+                    <th>Et Kalınlığı (mm)</th>
+                    <th>Ağırlık (kg/m)</th>
+                    <th>Talep Miktar (m)</th>
+                    <th>Ağırlık (ton)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Örnek Satırlar -->
+                <tr>
+                    <td>DN15</td>
+                    <td><input type="text" value="1/2&quot;" readonly style="text-align: center"></td>
+                    <td><input type="number" value="21.3" readonly></td>
+                    <td><input type="number" value="2.8" readonly></td>
+                    <td><input type="number" class="weight-kgm" value="1.28" readonly></td>
+                    <td><input type="number" class="demand-m" min="0" oninput="validatePositiveValue(this); calculateWeight(this);" style="background-color: #F4F5CD;"></td>
+                    <td><input type="number" class="weight-ton" readonly></td>
+                </tr>
+                <tr>
+                    <td>DN20</td>
+                    <td><input type="text" value="3/4&quot;" readonly style="text-align: center"></td>
+                    <td><input type="number" value="26.7" readonly></td>
+                    <td><input type="number" value="2.9" readonly></td>
+                    <td><input type="number" class="weight-kgm" value="1.70" readonly></td>
+                    <td><input type="number" class="demand-m" min="0" oninput="validatePositiveValue(this); calculateWeight(this);" style="background-color: #F4F5CD;"></td>
+                    <td><input type="number" class="weight-ton" readonly></td>
+                </tr>
+                <tr>
+                    <td>DN25</td>
+                    <td><input type="text" value="1&quot;" readonly style="text-align: center"></td>
+                    <td><input type="number" value="33.4" readonly></td>
+                    <td><input type="number" value="3.4" readonly></td>
+                    <td><input type="number" class="weight-kgm" value="2.52" readonly></td>
+                    <td><input type="number" class="demand-m" min="0" oninput="validatePositiveValue(this); calculateWeight(this);" style="background-color: #F4F5CD;"></td>
+                    <td><input type="number" class="weight-ton" readonly></td>
+                </tr>
+                <tr>
+                    <td>DN32</td>
+                    <td><input type="text" value="11/4&quot;" readonly style="text-align: center"></td>
+                    <td><input type="number" value="42.2" readonly></td>
+                    <td><input type="number" value="3.6" readonly></td>
+                    <td><input type="number" class="weight-kgm" value="3.43" readonly></td>
+                    <td><input type="number" class="demand-m" min="0" oninput="validatePositiveValue(this); calculateWeight(this);" style="background-color: #F4F5CD;"></td>
+                    <td><input type="number" class="weight-ton" readonly></td>
+                </tr>
+                <tr>
+                    <td>DN40</td>
+                    <td><input type="text" value="11/2&quot;" readonly style="text-align: center"></td>
+                    <td><input type="number" value="48.3" readonly></td>
+                    <td><input type="number" value="3.7" readonly></td>
+                    <td><input type="number" class="weight-kgm" value="4.07" readonly></td>
+                    <td><input type="number" class="demand-m" min="0" oninput="validatePositiveValue(this); calculateWeight(this);" style="background-color: #F4F5CD;"></td>
+                    <td><input type="number" class="weight-ton" readonly></td>
+                </tr>
+                <tr>
+                    <td>DN50</td>
+                    <td><input type="text" value="2&quot;" readonly style="text-align: center"></td>
+                    <td><input type="number" value="60.3" readonly></td>
+                    <td><input type="number" value="3.9" readonly></td>
+                    <td><input type="number" class="weight-kgm" value="5.42" readonly></td>
+                    <td><input type="number" class="demand-m" min="0" oninput="validatePositiveValue(this); calculateWeight(this);" style="background-color: #F4F5CD;"></td>
+                    <td><input type="number" class="weight-ton" readonly></td>
+                </tr>
+                <tr>
+                    <td>DN65</td>
+                    <td><input type="text" value="21/2&quot;" readonly style="text-align: center"></td>
+                    <td><input type="number" value="73" readonly></td>
+                    <td><input type="number" value="5.2" readonly></td>
+                    <td><input type="number" class="weight-kgm" value="8.69" readonly></td>
+                    <td><input type="number" class="demand-m" min="0" oninput="validatePositiveValue(this); calculateWeight(this);" style="background-color: #F4F5CD;"></td>
+                    <td><input type="number" class="weight-ton" readonly></td>
+                </tr>
+                <tr>
+                    <td>DN80</td>
+                    <td><input type="text" value="3&quot;" readonly style="text-align: center"></td>
+                    <td><input type="number" value="88.9" readonly></td>
+                    <td><input type="number" value="5.5" readonly></td>
+                    <td><input type="number" class="weight-kgm" value="11.31" readonly></td>
+                    <td><input type="number" class="demand-m" min="0" oninput="validatePositiveValue(this); calculateWeight(this);" style="background-color: #F4F5CD;"></td>
+                    <td><input type="number" class="weight-ton" readonly></td>
+                </tr>
+                <tr>
+                    <td>DN100</td>
+                    <td><input type="text" value="4&quot;" readonly style="text-align: center"></td>
+                    <td><input type="number" value="114.3" readonly></td>
+                    <td><input type="number" value="6" readonly></td>
+                    <td><input type="number" class="weight-kgm" value="16.02" readonly></td>
+                    <td><input type="number" class="demand-m" min="0" oninput="validatePositiveValue(this); calculateWeight(this);" style="background-color: #F4F5CD;"></td>
+                    <td><input type="number" class="weight-ton" readonly></td>
+                </tr>
+                <tr>
+                    <td>DN125</td>
+                    <td><input type="text" value="5&quot;" readonly style="text-align: center"></td>
+                    <td><input type="number" value="141" readonly></td>
+                    <td><input type="number" value="6.6" readonly></td>
+                    <td><input type="number" class="weight-kgm" value="21.88" readonly></td>
+                    <td><input type="number" class="demand-m" min="0" oninput="validatePositiveValue(this); calculateWeight(this);" style="background-color: #F4F5CD;"></td>
+                    <td><input type="number" class="weight-ton" readonly></td>
+                </tr>
+                <tr>
+                    <td>DN150</td>
+                    <td><input type="text" value="6&quot;" readonly style="text-align: center"></td>
+                    <td><input type="number" value="168.3" readonly></td>
+                    <td><input type="number" value="7.1" readonly></td>
+                    <td><input type="number" class="weight-kgm" value="28.22" readonly></td>
+                    <td><input type="number" class="demand-m" min="0" oninput="validatePositiveValue(this); calculateWeight(this);" style="background-color: #F4F5CD;"></td>
+                    <td><input type="number" class="weight-ton" readonly></td>
+                </tr>
+                <tr>
+                    <td>DN200</td>
+                    <td><input type="text" value="8&quot;" readonly style="text-align: center"></td>
+                    <td><input type="number" value="219.1" readonly></td>
+                    <td><input type="number" value="8.18" readonly></td>
+                    <td><input type="number" class="weight-kgm" value="42.55" readonly></td>
+                    <td><input type="number" class="demand-m" min="0" oninput="validatePositiveValue(this); calculateWeight(this);" style="background-color: #F4F5CD;"></td>
+                    <td><input type="number" class="weight-ton" readonly></td>
+                </tr>
+                <tr>
+                    <td>DN250</td>
+                    <td><input type="text" value="10&quot;" readonly style="text-align: center"></td>
+                    <td><input type="number" value="273" readonly></td>
+                    <td><input type="number" value="9.27" readonly></td>
+                    <td><input type="number" class="weight-kgm" value="60.29" readonly></td>
+                    <td><input type="number" class="demand-m" min="0" oninput="validatePositiveValue(this); calculateWeight(this);" style="background-color: #F4F5CD;"></td>
+                    <td><input type="number" class="weight-ton" readonly></td>
+                </tr>
+                <tr>
+                    <td>DN300</td>
+                    <td><input type="text" value="12&quot;" readonly style="text-align: center"></td>
+                    <td><input type="number" value="323.9" readonly></td>
+                    <td><input type="number" value="9.5" readonly></td>
+                    <td><input type="number" class="weight-kgm" value="73.66" readonly></td>
+                    <td><input type="number" class="demand-m" min="0" oninput="validatePositiveValue(this); calculateWeight(this);" style="background-color: #F4F5CD;"></td>
+                    <td><input type="number" class="weight-ton" readonly></td>
+                </tr>
+                <!-- Diğer Satırlar -->
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <td colspan="6" style="text-align: right; font-weight: bold;">Toplam Ağırlık (ton):</td>
+                    <td><input type="number" id="total-weight-ton" readonly></td>
+                </tr>
+            </tfoot>
+        </table>
+    </form>
+</div>
+    <p style="text-align: center; font-size:14px">
+        <b stle="font-size:16px">Önemli Bilgilendirme</b><br />
+        <br />Bu web sitesindeki boru ağırlık hesaplamaları <u>TEORİK</u> hesaplamalardır. <br />Boru üretimi esnasında, et kalınlığı toleranslarının eksi yönde kullanılmasına bağlı olarak; boru ağırlıklarının <u>GERÇEK</u> hesap sonucu değişebilir.
+        <br /><br />İlgili standartta belirtilen et kalınlığı toleransı aşağıdaki gibidir:
+
+        <br /><b>Doğal Gaz Borusu - ISO 3183'e göre Et Kalınlığı Toleransları:</b>± %12.5
+    </p>

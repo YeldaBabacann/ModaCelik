@@ -1,5 +1,4 @@
 ﻿<style>
-
     /* İçerik kısmı için stil */
     .inner-content {
         font-family: Arial, sans-serif;
@@ -71,7 +70,59 @@
             bottom: -6px; /* İkinci çizgiyi biraz daha aşağı koyar */
             border-bottom: 2px solid black;
         }
+
+    /* Responsive stil */
+    @media screen and (max-width: 768px) {
+        .title {
+            font-size: 40px; /* Başlık boyutunu küçült */
+        }
+
+        .subtitle {
+            font-size: 22px; /* Alt başlık boyutunu küçült */
+        }
+
+        .content img {
+            max-width: 100%; /* Görselleri ekran boyutuna göre küçült */
+            margin: 10px 0;
+        }
+
+        .paragraph {
+            font-size: 16px; /* Paragraf yazı boyutunu küçült */
+            padding: 0 5%;
+        }
+
+        .linkedin {
+            width: 15px; /* LinkedIn ikonunu daha küçük yap */
+            height: 15px;
+        }
+    }
+
+    @media screen and (max-width: 480px) {
+        .title {
+            font-size: 30px; /* Başlık boyutunu çok küçük ekranlar için daha da küçült */
+        }
+
+        .subtitle {
+            font-size: 18px; /* Alt başlık boyutunu çok küçük ekranlar için küçült */
+        }
+
+        .content img {
+            max-width: 100%; /* Görselleri tamamen ekran boyutuna uyacak şekilde küçült */
+            margin: 5px 0;
+        }
+
+        .paragraph {
+            font-size: 14px; /* Paragraf yazı boyutunu daha da küçült */
+            padding: 0 3%;
+        }
+
+        .linkedin {
+            width: 12px; /* LinkedIn ikonunun boyutunu küçült */
+            height: 12px;
+        }
+    }
 </style>
+
 <div class="container-fluid p-0-xl">
     <div class="inner-content">
         <div class="title">Her şeyin başlangıç noktası</div>

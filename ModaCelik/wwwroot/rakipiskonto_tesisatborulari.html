@@ -1,4 +1,7 @@
 ﻿<style>
+    footer.footer-light {
+        margin-top: 149px;
+    }
     .section-center {
         height: 408px; /* Sayfanın tamamını kapsayacak şekilde yerleştir */
     }
@@ -37,9 +40,33 @@
 
     .icon-red {
         background: radial-gradient(circle, #FF0000 0%, #CC0000 70%, #990000 100%); /* Kırmızı boru için 3D efekt */
-        margin-bottom:20px;
+        margin-bottom: 20px;
+    }
+
+    /* Mobil ekranlarda (768px ve altı) dikey çizgiyi gizle */
+    @media only screen and (max-width: 768px) {
+        .vertical-line {
+            display: none; /* Çizgiyi gizle */
+        }
+
+        .section-center {
+            height: auto; /* Yüksekliği içeriğe göre ayarla */
+        }
+
+        .collection-banner div {
+            margin-top: 20px; /* Mobilde daha az boşluk bırak */
+        }
+
+        .row {
+            flex-direction: column; /* Mobilde dikey hizalama */
+        }
+
+        .icon-circle {
+            margin: 10px auto; /* İkonları ortala */
+        }
     }
 </style>
+
 
 <section class="pb-0 ratio2_1 section-center">
     <div class="banner-goggles ratio2_1 banner-section">
@@ -47,7 +74,7 @@
             <div class="row align-items-center justify-content-center text-center">
                 <!-- Sol taraf -->
                 <div class="col-md-3">
-                    <a href="javascript:void(0);" onclick="loadContent('siyahtesisat')" class="collection-banner" style="color: black; font-size: 20px;">
+                    <a href="javascript:void(0);" onclick="loadContent('rakipiskonto_tesisatborulari_siyahtesisat')" class="collection-banner" style="color: black; font-size: 20px;">
                         <div>Siyah<br /></div>
                         <div class="icon-circle icon-black"></div>
                     </a>
@@ -60,7 +87,7 @@
 
                 <!-- Orta taraf -->
                 <div class="col-md-3">
-                    <a href="javascript:void(0);" onclick="loadContent('galvaniztesisat')" class="collection-banner" style="color: black; font-size: 20px;">
+                    <a href="javascript:void(0);" onclick="loadContent('rakipiskonto_tesisatborulari_galvaniztesisat')" class="collection-banner" style="color: black; font-size: 20px;">
                         <div>Galvaniz<br /></div>
                         <div class="icon-circle icon-silver"></div>
                     </a>
@@ -73,7 +100,7 @@
 
                 <!-- Sağ taraf -->
                 <div class="col-md-3">
-                    <a href="javascript:void(0);" onclick="loadContent('kirmizitesisat')" class="collection-banner" style="color: black; font-size: 20px;">
+                    <a href="javascript:void(0);" onclick="loadContent('rakipiskonto_tesisatborulari_kirmizitesisat')" class="collection-banner" style="color: black; font-size: 20px;">
                         <div>Kırmızı<br /></div>
                         <div class="icon-circle icon-red"></div>
                     </a>

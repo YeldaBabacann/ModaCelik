@@ -1,0 +1,69 @@
+﻿<style>
+    /* Temel stil */
+    .inner-page .text-with-dot {
+        display: flex;
+        align-items: center;
+        font-size: 30px;
+        font-family: Arial, sans-serif;
+        margin-left: 50px;
+    }
+
+    .inner-page .yellow-dot {
+        width: 10px;
+        height: 10px;
+        background-color: #F4F5CD;
+        border-radius: 50%; /* Yuvarlak yapı */
+        margin-right: 10px; /* Nokta ile yazı arasındaki boşluk */
+    }
+
+    .inner-page .text-with-dot span {
+        display: block; /* Her span elemanını yeni bir satıra taşıyoruz */
+    }
+
+    /* PC için varsayılan boşluklar */
+    .inner-page ul {
+        margin-top: 200px;
+        margin-bottom: 267px;
+    }
+
+    /* Mobil cihazlar için responsive düzenlemeler */
+    @media only screen and (max-width: 768px) {
+        /* Mobilde yazı boyutunu küçült */
+        .inner-page .text-with-dot {
+            font-size: 20px;
+            margin-left: 20px; /* Soldaki boşluğu azalt */
+        }
+
+        /* Mobilde sarı noktayı küçült */
+        .inner-page .yellow-dot {
+            width: 8px;
+            height: 8px;
+            margin-right: 8px; /* Nokta ile yazı arasındaki boşluğu azalt */
+        }
+
+        /* Mobilde metin arasındaki boşluğu küçült */
+        .inner-page .text-with-dot span {
+            margin-bottom: 5px;
+        }
+
+        /* Mobilde listeyi yukarı taşı */
+        .inner-page ul {
+            margin-top: 52px; /* Üst boşluğu azalt */
+            margin-bottom: 210px; /* Alt boşluğu azalt */
+        }
+    }
+</style>
+
+
+
+<div class="inner-page">
+    <ul>
+        <li class="text-with-dot">
+            <span class="yellow-dot"></span> Ayvaz
+        </li>
+        <li class="text-with-dot">
+            <span class="yellow-dot"></span> Unival
+        </li>
+    </ul>
+</div>
+

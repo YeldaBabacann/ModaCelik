@@ -1,0 +1,87 @@
+﻿<style>
+    footer.footer-light {
+        margin-top: 253px;
+    }
+
+    .table-container {
+        overflow-x: auto; /* Yatay kaydırma için */
+        margin: 10px 0;
+        border-radius: 5px;
+    }
+
+    table {
+        font-size: 14px;
+        font-family: Arial, sans-serif;
+        margin-top: 180px;
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 800px; /* Küçük ekranlar için minimum genişlik */
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: center;
+        border: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #f0f0f0;
+        font-weight: bold;
+    }
+
+    .yellow {
+        background-color: #F4F5CD;
+        font-weight: bold;
+    }
+
+    /* Küçük ekranlar için stil */
+    @media (max-width: 768px) {
+
+        table {
+            margin-top: 20px;
+            min-width: 600px; /* Minimum genişliği küçült */
+        }
+
+        th, td {
+            font-size: 12px; /* Smaller font size for mobile */
+            padding: 6px; /* Reduce padding for smaller screens */
+        }
+    }
+
+    @media (max-width: 480px) {
+        body {
+            font-size: 12px; /* Daha küçük ekranlar için yazı boyutunu daha da küçült */
+        }
+
+        table {
+            min-width: 400px; /* Minimum genişliği daha da küçült */
+        }
+
+        th, td {
+            padding: 6px; /* Hücre içi boşluğu azalt */
+        }
+    }
+</style>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Kutu Profiller</th>
+                <th>Markalar</th>
+                <th colspan="2">Stok Bilgisi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>SİYAH</td>
+                <td rowspan="2" class="yellow">BORUSAN VE MUHTELİF MARKALAR</td>
+                <td rowspan="2">Pendik Depomuzdan Hemen Teslim</td>
+                <td rowspan="2">Fabrikalarda Size Özel İmal Ettirelim</td>
+            </tr>
+            <tr>
+                <td>KIRMIZI BOYALI</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

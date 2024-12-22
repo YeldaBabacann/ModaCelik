@@ -1,0 +1,341 @@
+﻿<style>
+    footer.footer-light {
+        margin-top: 266px;
+    }
+
+    /* Temel Tablo Stilleri */
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    th, td {
+        border: 1px solid black;
+        text-align: center;
+        padding: 8px;
+        font-size: 14px; /* Daha küçük yazı boyutu */
+    }
+
+    th {
+        background-color: #f2f2f2;
+    }
+
+    input {
+        width: 80px;
+        text-align: center;
+    }
+
+
+    /* Mobil Uyumlu Tablolar */
+    .table-container {
+        overflow-x: auto; /* Yatay kaydırma etkinleştir */
+        -webkit-overflow-scrolling: touch; /* Daha iyi mobil kaydırma deneyimi */
+        margin-top: 20px;
+    }
+
+    .pipe-details {
+        overflow-x: auto; /* Yatay kaydırma etkinleştir */
+        -webkit-overflow-scrolling: touch; /* Daha iyi mobil kaydırma deneyimi */
+        margin-top: 20px;
+    }
+
+    .baslik {
+        margin-top: 72px;
+    }
+
+    @media only screen and (max-width: 768px) {
+
+
+        th, td {
+            font-size: 12px; /* Mobil cihazlarda yazı boyutunu küçült */
+            padding: 6px; /* Daha az iç boşluk */
+        }
+
+        input {
+            width: 60px; /* Mobil cihazlarda daha küçük giriş alanı */
+        }
+    }
+
+    @media only screen and (max-width: 480px) {
+        th, td {
+            font-size: 10px; /* Daha küçük yazı boyutu */
+        }
+
+        input {
+            width: 50px; /* Çok dar ekranlarda daha küçük giriş alanı */
+        }
+    }
+</style>
+
+<h3 class="baslik">Tesisat Borusu İskonto Karşılaştırma | TS EN 10255 - Orta Seri</h3>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th rowspan="2">
+                    BORU TİPİ / ÇAP (mm) / ET KAL (mm)
+                </th>
+                <th colspan="2">MARKA 1</th>
+                <th colspan="2">MARKA 2</th>
+            </tr>
+            <tr>
+                <th>Brüt Fiyat (TL/m)</th>
+                <th>İskonto (%)</th>
+                <th>Brüt Fiyat (TL/m)</th>
+                <th>İskonto (%)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td style="background-color:lightgray">
+                    <select id="pipe-type" onchange="updateTable()">
+                        <option value="">Seçiniz</option>
+                        <option value="1">1/2" / 21.3 X 2.6</option>
+                        <option value="2">3/4" / 26.9 X 2.6</option>
+                        <option value="3">1" / 33.7 X 3.2</option>
+                        <option value="4">1 1/4" / 42.4 X 3.2</option>
+                        <option value="5">1 1/2" / 48.3 X 3.2</option>
+                        <option value="6">2" / 60.3 X 3.6</option>
+                        <option value="7">2 1/2" / 76.1 X 3.6</option>
+                        <option value="8">3" / 88.9 X 4.0</option>
+                        <option value="9">4" / 114.3 X 4.5</option>
+                        <option value="10">5" / 139.7 X 5.0</option>
+                        <option value="11">6" / 165.1 X 5.0</option>
+                    </select>
+                </td>
+                <td>
+                    <select id="marka1-brut">
+                        <option value="">Seçiniz</option>
+                        <option value="borusan">Borusan</option>
+                        <option value="cayirova">Çayırova</option>
+                        <option value="toscelik">Tosçelik</option>
+                    </select>
+                </td>
+                <td><input type="number" id="marka1-discount" min="0" oninput="validatePositiveValue(this); updateNetPrice();" style="background-color: #F4F5CD;"></td>
+                <td>
+                    <select id="marka2-brut" onchange="updateMarka2Discount()">
+                        <option value="">Seçiniz</option>
+                        <option value="borusan">Borusan</option>
+                        <option value="cayirova">Çayırova</option>
+                        <option value="toscelik">Tosçelik</option>
+                    </select>
+                </td>
+                <td><input type="number" id="marka2-discount" min="0" readonly></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<br />
+<br />
+<br />
+<table id="pipe-details" style="display: none;">
+    <thead>
+        <tr>
+            <th>BORU TİPİ</th>
+            <th>ÇAP (mm)</th>
+            <th>ET KAL (mm)</th>
+            <th style="background-color: #1C62AF; color:#f2f2f2">BORUSAN</th>
+            <th style="background-color: #EB8A62; color: #f2f2f2">ÇAYIROVA</th>
+            <th style="background-color: #016620; color: #f2f2f2">TOSÇELİK</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr data-id="1">
+            <td>DN 15 (1/2") GALVANİZ Düz Uçlu</td>
+            <td>21.3</td>
+            <td>2.60</td>
+            <td data-borusan="130.64" data-cayirova="75.13" data-toscelik="77.45">130.64</td>
+            <td>75.13</td>
+            <td>77.45</td>
+        </tr>
+        <tr data-id="2">
+            <td>DN 20 (3/4") GALVANİZ Düz Uçlu</td>
+            <td>26.9</td>
+            <td>2.60</td>
+            <td data-borusan="156.83" data-cayirova="90.16" data-toscelik="95.04">156.83</td>
+            <td>90.16</td>
+            <td>95.04</td>
+        </tr>
+        <tr data-id="3">
+            <td>DN 25 (1") GALVANİZ Düz Uçlu</td>
+            <td>33.7</td>
+            <td>3.2</td>
+            <td data-borusan="227.82" data-cayirova="131.27" data-toscelik="139.11">227.82</td>
+            <td>131.27</td>
+            <td>139.11</td>
+        </tr>
+        <tr data-id="4">
+            <td>DN 32 (1 1/4") GALVANİZ Düz Uçlu</td>
+            <td>42.4</td>
+            <td>3.20</td>
+            <td data-borusan="295.88" data-cayirova="169.76" data-toscelik="175.67">295.88</td>
+            <td>169.76</td>
+            <td>175.67</td>
+        </tr>
+        <tr data-id="5">
+            <td>DN 40 (1 1/2") GALVANİZ Düz Uçlu</td>
+            <td>48.3</td>
+            <td>3.20</td>
+            <td data-borusan="336.90" data-cayirova="193.58" data-toscelik="195.62">336.90</td>
+            <td>193.58</td>
+            <td>195.62</td>
+        </tr>
+        <tr data-id="6">
+            <td>DN 50 (2") GALVANİZ Düz Uçlu</td>
+            <td>60.3</td>
+            <td>3.60</td>
+            <td data-borusan="465.91" data-cayirova="271.42" data-toscelik="276.64">465.91</td>
+            <td>271.42</td>
+            <td>276.64</td>
+        </tr>
+        <tr data-id="7">
+            <td>DN 65 (2 1/2") GALVANİZ Düz Uçlu</td>
+            <td>76.1</td>
+            <td>3.60</td>
+            <td data-borusan="597.55" data-cayirova="347.21" data-toscelik="352.12">597.55</td>
+            <td>347.21</td>
+            <td>352.12</td>
+        </tr>
+        <tr data-id="8">
+            <td>DN 80 (3") GALVANİZ Düz Uçlu</td>
+            <td>88.9</td>
+            <td>4.00</td>
+            <td data-borusan="766.28" data-cayirova="444.51" data-toscelik="459.61">766.28</td>
+            <td>444.51</td>
+            <td>459.61</td>
+        </tr>
+        <tr data-id="9">
+            <td>DN 100 (4") GALVANİZ Düz Uçlu</td>
+            <td>114.3</td>
+            <td>4.50</td>
+            <td data-borusan="1108.76" data-cayirova="642.23" data-toscelik="676.06">1108.76</td>
+            <td>642.23</td>
+            <td>676.06</td>
+        </tr>
+        <tr data-id="10">
+            <td>DN 125 (5") GALVANİZ Düz Uçlu</td>
+            <td>139.7</td>
+            <td>5.00</td>
+            <td data-borusan="1492.02" data-cayirova="848.69" data-toscelik="912.67">1492.02</td>
+            <td>848.69</td>
+            <td>912.67</td>
+        </tr>
+        <tr data-id="11">
+            <td>DN 150 (6") GALVANİZ Düz Uçlu</td>
+            <td>165.1</td>
+            <td>5.00</td>
+            <td data-borusan="1859.15" data-cayirova="1053.63" data-toscelik="1149.25">1859.15</td>
+            <td>1053.63</td>
+            <td>1149.25</td>
+        </tr>
+        <tr data-id="12">
+            <td>DN 15 (1/2") GALVANİZ Dişli Manşonlu</td>
+            <td>21.3</td>
+            <td>2.60</td>
+            <td data-borusan="141.28" data-cayirova="80.43" data-toscelik="82.78">141.28</td>
+            <td>80.43</td>
+            <td>82.78</td>
+        </tr>
+        <tr data-id="13">
+            <td>DN 20 (3/4") GALVANİZ Dişli Manşonlu</td>
+            <td>26.9</td>
+            <td>2.60</td>
+            <td data-borusan="168.73" data-cayirova="96.09" data-toscelik="101.97">168.73</td>
+            <td>96.09</td>
+            <td>101.97</td>
+        </tr>
+        <tr data-id="14">
+            <td>DN 25 (1") GALVANİZ Dişli Manşonlu</td>
+            <td>33.7</td>
+            <td>3.2</td>
+            <td data-borusan="246.77" data-cayirova="141.05" data-toscelik="151.02">246.77</td>
+            <td>141.05</td>
+            <td>151.02</td>
+        </tr>
+        <tr data-id="15">
+            <td>DN 32 (1 1/4") GALVANİZ Dişli Manşonlu</td>
+            <td>42.4</td>
+            <td>3.20</td>
+            <td data-borusan="319.22" data-cayirova="181.97" data-toscelik="190.07">319.22</td>
+            <td>181.97</td>
+            <td>190.07</td>
+        </tr>
+        <tr data-id="16">
+            <td>DN 40 (1 1/2") GALVANİZ Dişli Manşonlu</td>
+            <td>48.3</td>
+            <td>3.20</td>
+            <td data-borusan="364.37" data-cayirova="208.34" data-toscelik="212.37">364.37</td>
+            <td>208.34</td>
+            <td>212.37</td>
+        </tr>
+        <tr data-id="17">
+            <td>DN 50 (2") GALVANİZ Dişli Manşonlu</td>
+            <td>60.3</td>
+            <td>3.60</td>
+            <td data-borusan="503.20" data-cayirova="291.12" data-toscelik="301.43">503.20</td>
+            <td>291.12</td>
+            <td>301.43</td>
+        </tr>
+        <tr data-id="18">
+            <td>DN 65 (2 1/2") GALVANİZ Dişli Manşonlu</td>
+            <td>76.1</td>
+            <td>3.60</td>
+            <td data-borusan="647.19" data-cayirova="372.75" data-toscelik="385.63">647.19</td>
+            <td>372.75</td>
+            <td>385.63</td>
+        </tr>
+        <tr data-id="19">
+            <td>DN 80 (3") GALVANİZ Dişli Manşonlu</td>
+            <td>88.9</td>
+            <td>4.00</td>
+            <td data-borusan="831.62" data-cayirova="478.12" data-toscelik="504.38">831.62</td>
+            <td>478.12</td>
+            <td>504.38</td>
+        </tr>
+        <tr data-id="20">
+            <td>DN 100 (4") GALVANİZ Dişli Manşonlu</td>
+            <td>114.3</td>
+            <td>4.50</td>
+            <td data-borusan="1223.24" data-cayirova="701.75" data-toscelik="745.70">1223.24</td>
+            <td>701.75</td>
+            <td>745.70</td>
+        </tr>
+        <tr data-id="21">
+            <td>DN 125 (5") GALVANİZ Dişli Manşonlu</td>
+            <td>139.7</td>
+            <td>5.00</td>
+            <td data-borusan="1688.62" data-cayirova="953.57" data-toscelik="1013.82">1688.62</td>
+            <td>953.57</td>
+            <td>1013.82</td>
+        </tr>
+        <tr data-id="22">
+            <td>DN 150 (6") GALVANİZ Dişli Manşonlu</td>
+            <td>165.1</td>
+            <td>5.00</td>
+            <td data-borusan="2029.89" data-cayirova="1142.96" data-toscelik="1269.53">2029.89</td>
+            <td>1142.96</td>
+            <td>1269.53</td>
+        </tr>
+    </tbody>
+</table>
+
+<br />
+<br />
+<br />
+<div class="paragraph">
+    <p class="paragraph" style="font-size:16px">
+        <b>Fiyat Listeleri:</b>
+        <br />
+        Borusan: 07.02.2024
+        <br />
+        Çayırova: 19.07.2023
+        <br />
+        Tosçelik: 03.01.2024
+        <br />
+        <br />
+
+        modacelik.com web sitesindeki hesaplamalar yalnızca bilgilendirme amaçlıdır.
+        <br />
+        Bu modülün ticari amaçlarla kullanılmasından kaynaklanabilecek hatalar veya zararlardan sorumlu değildir ve tüm sorumluluk kullanıcıya aittir.
+    </p>
+</div>

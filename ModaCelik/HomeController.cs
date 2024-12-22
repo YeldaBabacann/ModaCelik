@@ -13,22 +13,43 @@ namespace ModaCelik.wwwroot
         {
             try
             {
-                var smtpClient = new SmtpClient("smtp.gmail.com")
+                // SMTP ayarlarını yapılandırmadan okuma
+                var smtpHost = "smtp.gmail.com"; // Ayar dosyasından alınabilir
+                var smtpPort = 587;
+                var smtpUser = "info@modacelik.com"; // Mail adresi
+                var smtpPass = "yourpassword"; // Güvenli bir şekilde saklanmalı
+
+                var smtpClient = new SmtpClient(smtpHost)
                 {
-                    Port = 587,
-                    Credentials = new NetworkCredential("anil.babacan@modacelik.com", "gkzodbjjlbjrvdui"),
+                    Port = smtpPort,
+                    Credentials = new NetworkCredential(smtpUser, smtpPass),
                     EnableSsl = true,
                 };
 
+                // Gönderilen form bilgilerini düzenleme
+                var body = $@"
+        Yeni bir iletişim formu gönderimi alındı:
+        
+        Ad: {name}
+        E-posta: {email}
+        Telefon: {telephone}
+        Mesaj: 
+        {message}
+
+        Tarih: {DateTime.Now}
+        IP Adresi: {Request.HttpContext.Connection.RemoteIpAddress}
+    ";
+
                 var mailMessage = new MailMessage
                 {
-                    From = new MailAddress("yeldababacan@hotmail.com"),
+                    From = new MailAddress(smtpUser, "Moda Çelik İletişim"),
                     Subject = "Yeni İletişim Formu Gönderimi",
-                    Body = $"Ad: {name}\nE-posta: {email}\nTelefon: {telephone}\nMesaj: {message}",
+                    Body = body,
                     IsBodyHtml = false,
                 };
 
-                mailMessage.To.Add("arslanyelda@hotmail.com");
+                // Alıcı adresini ekleme
+                mailMessage.To.Add("info@modacelik.com");
 
                 smtpClient.Send(mailMessage);
                 return Ok("Mesaj başarıyla gönderildi.");
@@ -37,6 +58,7 @@ namespace ModaCelik.wwwroot
             {
                 return BadRequest($"Hata oluştu: {ex.Message}, İç Hata: {ex.InnerException?.Message}");
             }
+
         }
 
     }

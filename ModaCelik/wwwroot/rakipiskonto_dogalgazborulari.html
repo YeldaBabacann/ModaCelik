@@ -1,0 +1,102 @@
+﻿<style>
+    footer.footer-light {
+        margin-top: 149px;
+    }
+    .section-center {
+        height: 408px; /* Sayfanın tamamını kapsayacak şekilde yerleştir */
+    }
+
+    .collection-banner div {
+        font-size: 20px;
+        margin-top: 80px;
+    }
+
+    .vertical-line {
+        width: 1px; /* Çizginin genişliğini çok ince yap */
+        background-color: black; /* Çizginin rengini siyah yap */
+        height: 120px; /* Çizginin yüksekliğini ayarla */
+        margin-top: 150px; /* Ortala */
+    }
+
+    .icon-circle {
+        width: 100px; /* İkonun genişliği */
+        height: 100px; /* İkonun yüksekliği */
+        border-radius: 50%; /* Yuvarlak şekil için */
+        display: inline-block;
+        position: relative;
+        box-shadow: inset -5px -5px 15px rgba(255, 255, 255, 0.8), /* İçeride hafif bir parlaklık */
+        5px 5px 15px rgba(0, 0, 0, 0.4); /* Dış gölge */
+    }
+
+    .icon-black {
+        background: radial-gradient(circle, #000000 0%, #333333 70%, #000000 100%); /* Siyah boru için 3D efekt */
+        margin-bottom: 20px;
+    }
+
+    .icon-silver {
+        background: radial-gradient(circle, #C0C0C0 0%, #A9A9A9 70%, #808080 100%); /* Gümüş boru için 3D efekt */
+        margin-bottom: 20px;
+    }
+
+    .icon-red {
+        background: radial-gradient(circle, #FF0000 0%, #CC0000 70%, #990000 100%); /* Kırmızı boru için 3D efekt */
+        margin-bottom: 20px;
+    }
+
+    .icon-yellow {
+        background: radial-gradient(circle, #FFFF00 0%, #CCCC00 70%, #999900 100%); /* Sarı boru için 3D efekt */
+        margin-bottom: 20px;
+    }
+
+    /* Mobil ekranlarda (768px ve altı) dikey çizgiyi gizle */
+    @media only screen and (max-width: 768px) {
+        .vertical-line {
+            display: none; /* Çizgiyi gizle */
+        }
+
+        .section-center {
+            height: auto; /* Yüksekliği içeriğe göre ayarla */
+        }
+
+        .collection-banner div {
+            margin-top: 20px; /* Mobilde daha az boşluk bırak */
+        }
+
+        .row {
+            flex-direction: column; /* Mobilde dikey hizalama */
+        }
+
+        .icon-circle {
+            margin: 10px auto; /* İkonları ortala */
+        }
+    }
+</style>
+
+
+<section class="pb-0 ratio2_1 section-center">
+    <div class="banner-goggles ratio2_1 banner-section">
+        <div class="container">
+            <div class="row align-items-center justify-content-center text-center">
+                <!-- Sol taraf -->
+                <div class="col-md-4">
+                    <a href="javascript:void(0);" onclick="loadContent('rakipiskonto_dogalgaz_standartdogalgaz')" class="collection-banner" style="color: black; font-size: 20px;">
+                        <div>Siyah<br /></div>
+                        <div class="icon-circle icon-black"></div>
+                    </a>
+                </div>
+
+                <!-- İnce dikey çizgi -->
+                <div class="col-md-auto">
+                    <div class="vertical-line"></div>
+                </div>
+                <!-- Sağ taraf -->
+                <div class="col-md-4">
+                    <a href="javascript:void(0);" onclick="loadContent('rakipiskonto_dogalgaz_pekaplidogalgaz')" class="collection-banner" style="color: black; font-size: 20px;">
+                        <div>PE Kaplı<br /></div>
+                        <div class="icon-circle icon-yellow"></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,149 @@
+﻿<style>
+    footer.footer-light {
+        margin-top: 147px;
+    }
+    table {
+        font-size: 14px;
+        font-family: Arial, sans-serif;
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 105px;
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        text-align: left;
+        padding: 8px;
+    }
+
+    th {
+        background-color: #f4f4f4;
+        font-weight: bold;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    .highlight {
+        background-color: #F4F5CD;
+        font-weight: bold;
+    }
+
+    /* Responsive styling */
+    @media screen and (max-width: 768px) {
+        table {
+            width: 100%;
+            display: block;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        th, td {
+            white-space: nowrap;
+            font-size: 12px; /* Smaller font size for mobile */
+            padding: 6px; /* Reduce padding for smaller screens */
+        }
+
+        td {
+            word-wrap: break-word;
+        }
+
+        .highlight {
+            font-size: 13px; /* Adjust font size for highlighted cells */
+        }
+
+        /* Optional: Adjust the table container for very small screens */
+        .table-container {
+            overflow-x: auto;
+            margin: 0 10px;
+        }
+    }
+
+    /* For very small screens (phones in portrait mode) */
+    @media screen and (max-width: 480px) {
+        th, td {
+            font-size: 10px; /* Further reduce font size */
+            padding: 4px; /* Further reduce padding */
+        }
+    }
+</style>
+
+<!-- Wrap the table in a div for better handling on small screens -->
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th></th>
+                <th></th>
+                <th>Marka</th>
+                <th>Stok Bilgisi</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td rowspan="5">Dikişli Boru</td>
+                <td><b>Düz Dikişli Borular (ERW) | 1/2'' - 12'' arası ebatlar</b></td>
+                <td class="highlight" style="font-size:16px;">Borusan</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>&nbsp;&nbsp;&nbsp;    Su Boruları (Siyah, Galvaniz, Kırmızı)</td>
+                <td></td>
+                <td>Pendik Depomuzdan Hemen Teslim</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>&nbsp;&nbsp;&nbsp;    Doğal Gaz Boruları (Standart, PE Kaplı)</td>
+                <td></td>
+                <td>Pendik Depomuzdan Hemen Teslim</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>&nbsp;&nbsp;&nbsp;    Özel Borular (Kazan, Beton Pompa, Srm Tesisat)</td>
+                <td></td>
+                <td>Pendik Depomuzdan Hemen Teslim</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td><b>Spiral Kaynaklı Borular (SAW) | 14'' ve üzeri ebatlar</b></td>
+                <td class="highlight">Muhtelif Markalar</td>
+                <td>Pendik Depomuzdan Hemen Teslim</td>
+                <td>Fabrikalarda Size Özel İmal Ettirelim</td>
+            </tr>
+            <tr>
+                <td rowspan="5">Dikişsiz Boru</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td><b>Çelik Çekme Borular</b></td>
+                <td class="highlight">Muhtelif Markalar</td>
+                <td>Pendik Depomuzdan Hemen Teslim</td>
+                <td>Fabrikalarda Size Özel İmal Ettirelim</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

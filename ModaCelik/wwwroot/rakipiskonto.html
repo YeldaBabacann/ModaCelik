@@ -1,20 +1,83 @@
 ﻿<style>
+
+    footer.footer-light {
+        margin-top: 180px;
+    }
     .section-center {
-        height: 408px; /* Sayfanın tamamını kapsayacak şekilde yerleştir */
+        height: auto; /* Yüksekliği içerik boyutuna göre ayarla */
+        padding: 20px 0; /* Üst ve alt boşluk ekle */
     }
 
-    .collection-banner div {
-        font-size: 20px;
-        margin-top: 80px;
+    .collection-banner {
+        margin-top: 40px; /* Banner'ları aşağı taşır */
     }
+
+        .collection-banner div {
+            font-size: 20px; /* Varsayılan font boyutu */
+            margin-top: 20px;
+        }
 
     .vertical-line {
-        width: 1px; /* Çizginin genişliğini çok ince yap */
-        background-color: black; /* Çizginin rengini siyah yap */
-        height: 120px; /* Çizginin yüksekliğini ayarla */
-        margin-top: 150px; /* Ortala */
+        width: 1px;
+        background-color: black;
+        height: calc(100% - 80px); /* Dinamik yükseklik (üst ve alt boşluk dengesi) */
+        margin: auto; /* Ortala */
+    }
+
+    /* Görseller için stil */
+    .collection-banner img {
+        width: 80px; /* Varsayılan genişlik */
+        height: auto;
+        margin-top: 10px; /* Görsel ve metin arasına boşluk ekle */
+    }
+
+    /* Tablet ve geniş ekranlarda düzenleme */
+    @media screen and (min-width: 768px) {
+        .section-center {
+            height: auto; /* PC ekranında sabit yükseklik kaldırıldı */
+        }
+
+        .collection-banner {
+            margin-top: 60px; /* Daha fazla boşluk */
+        }
+
+        .vertical-line {
+            display: none; /* Çizgiyi gizler */
+        }
+
+        .collection-banner div {
+            margin-top: 20px; /* PC ekranında metin yukarıdan boşluk bırakır */
+        }
+
+        .collection-banner img {
+            width: 100px; /* Görselleri biraz büyüt */
+        }
+    }
+
+    /* Mobil cihazlar için düzenleme */
+    @media screen and (max-width: 767px) {
+        .row {
+            flex-direction: column; /* Öğeleri alt alta diz */
+        }
+
+        .collection-banner {
+            margin-bottom: 20px; /* Her bir banner arasına boşluk ekle */
+        }
+
+        .vertical-line {
+            display: none; /* Dikey çizgiyi gizle */
+        }
+
+        .collection-banner div {
+            font-size: 18px; /* Font boyutunu biraz küçült */
+        }
+
+        .collection-banner img {
+            width: 60px; /* Mobilde görseli daha küçük yap */
+        }
     }
 </style>
+
 <section class="pb-0 ratio2_1 section-center">
     <div class="banner-goggles ratio2_1 banner-section">
         <div class="container">
@@ -34,7 +97,7 @@
 
                 <!-- Sağ taraf -->
                 <div class="col-md-5">
-                    <a href="javascript:void(0);" onclick="loadContent('dogalgazborulari')" class="collection-banner" style="color: black; font-size: 20px;">
+                    <a href="javascript:void(0);" onclick="loadContent('rakipiskonto_dogalgazborulari')" class="collection-banner" style="color: black; font-size: 20px;">
                         <div>Doğal Gaz Boruları<br /><span style="color: black; font-size: 16px;">(Standart, PE Kaplı)</span></div>
                         <img src="/images/banner/yangin.png" class="img-fluid blur-up w-25 lazyloaded" alt="İskonto Karşılaştırma">
                     </a>
