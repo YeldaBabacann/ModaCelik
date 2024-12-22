@@ -17,7 +17,7 @@ namespace ModaCelik.wwwroot
                 var smtpHost = "smtp.gmail.com"; // Ayar dosyasından alınabilir
                 var smtpPort = 587;
                 var smtpUser = "info@modacelik.com"; // Mail adresi
-                var smtpPass = "yourpassword"; // Güvenli bir şekilde saklanmalı
+                var smtpPass = "Aoe11122024*"; // Güvenli bir şekilde saklanmalı
 
                 var smtpClient = new SmtpClient(smtpHost)
                 {
