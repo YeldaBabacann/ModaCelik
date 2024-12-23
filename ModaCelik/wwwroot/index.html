@@ -973,49 +973,21 @@
             }
         }
 
-        // Veriler sıfırlandığında tüm hesaplamaları sıfırla
-        function resetAllValues() {
-            // Net fiyatı sıfırla
-            storedNetPrice = null;
+        // Sağ tık engelleme
+        document.addEventListener('contextmenu', (e) => e.preventDefault());
 
-            // Marka 2 iskonto alanını sıfırla
-            document.getElementById("marka2-discount").value = '';
+        // Kopyalama engelleme
+        document.addEventListener('copy', (e) => e.preventDefault());
 
-            // Geriye kalan tüm girişleri sıfırla
-            document.getElementById("marka1-brut").value = '';
-            document.getElementById("marka1-discount").value = '';
-            document.getElementById("marka2-brut").value = '';
-        }
-
-        // Marka 1 brüt, iskonto ya da Marka 2 brüt alanlarında değişiklik yapıldığında sıfırlama işlemi
-        document.getElementById("marka1-brut").addEventListener('input', function () {
-            if (!this.value) resetAllValues();
+        // Geliştirici araçlarını engelleme
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) || (e.ctrlKey && e.key === 'U')) {
+                e.preventDefault();
+            }
         });
 
-        document.getElementById("marka1-discount").addEventListener('input', function () {
-            if (!this.value) resetAllValues();
-        });
+        
 
-        document.getElementById("marka2-brut").addEventListener('input', function () {
-            if (!this.value) resetAllValues();
-        });
-
-        //// Sağ tık engelleme
-        //document.addEventListener('contextmenu', function (e) {
-        //    e.preventDefault();
-        //});
-
-        //// F12 (Geliştirici Araçları) ve diğer kısayolları engelleme
-        //document.addEventListener('keydown', function (e) {
-        //    // F12 veya Ctrl+Shift+I veya Ctrl+Shift+J
-        //    if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J'))) {
-        //        e.preventDefault();
-        //    }
-        //    // Ctrl+U (Kaynak kodu görüntüleme)
-        //    if (e.ctrlKey && e.key === 'u') {
-        //        e.preventDefault();
-        //    }
-        //});
     </script>
 </body>
 </html>
