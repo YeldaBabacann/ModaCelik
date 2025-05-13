@@ -10228,7 +10228,7 @@ header {
             }
 
         header.left-header .sidenav .left-sidebar_center {
-            padding: 40px 0 30px 30px;
+            padding: 40px 0 60px 30px;
             background-color: #fff
         }
 
@@ -69773,10 +69773,10 @@ header.stickycls {
         margin-right: auto
     }
 
-.sm, .sm ul, .sm li {
+.sm, .sm ul, .sm li { /*//yelda*/
     display: block;
     list-style: none;
-    margin-top: 5px;
+    margin-top: 0px;
     padding: 0;
     line-height: normal;
     direction: ltr;

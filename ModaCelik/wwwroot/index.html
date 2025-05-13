@@ -26,6 +26,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
     <!-- Theme css -->
     <link href="/css/style.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
     <style>
         /* Mobil ekranlarda hizalamayı yapmak için düzenlemeler */
         @media only screen and (max-width: 768px) {
@@ -37,9 +39,11 @@
                 width: 100%;
                 padding: 10px;
             }
+
             .vertical-line {
                 display: none; /* Çizgiyi gizler */
             }
+
             .menu-right {
                 position: absolute;
                 top: 25px; /* Menü öğelerini biraz daha aşağıya kaydır */
@@ -179,16 +183,42 @@
         /*}*/
 
         footer.footer-light {
-            margin-top: 151px; /* Footer ile section arasında daha az boşluk bırakır */
+            margin-top: 0px; /*151  Footer ile section arasında daha az boşluk bırakır */
         }
+        /* Logo tablosu için stil */
+        /* Logo tablosunu sayfanın ortasına hizalamak için düzenleme */
+        .logo-table {
+            display: flex;
+            justify-content: center; /* Sayfa genişliğine göre ortalar */
+            align-items: center; /* Yatayda ortalama */
+            margin-top: 63px; /* Footer ve tablo arasına boşluk bırakır */
+        }
+
+            .logo-table .table {
+                width: 100%; /* Tablonun %80 genişliğini ayarlar */
+                border: none; /* Tablo kenarlıklarını kaldırır */
+                /* border-collapse: collapse; Kenarlık birleşme özelliğini kaldırdık */
+            }
+
+            .logo-table td {
+                padding: 10px;
+                text-align: center;
+                border: none; /* Hücre kenarlıklarını kaldırır */
+            }
+
+        /* Logoların boyutlarını eşitlemek için */
+        .logo-img {
+            width: 100%; /* Resimleri %70 genişlikte yapar */
+            max-width: 120px; /* Resimlerin maksimum genişliğini ayarlayarak orantılı büyümesini sağlar */
+            height: auto; /* Yüksekliği otomatik ayarlayarak orantılı bir şekilde gösterir */
+        }
+
 
         .text-container {
             display: flex;
-            justify-content: right;
-            align-items: center;
             font-size: 12px; /* Metin boyutunu küçült */
             color: #777777;
-            margin-left: 500px; /* Metni sağa kaydırır */
+            margin-left: 125px; /* Metni sağa kaydırır */
         }
 
         .dot {
@@ -245,7 +275,7 @@
         }
 
         @media only screen and (max-width: 600px) {
-            img[src*="modacelikgif.gif"] {
+            img[src*="homepage_banner.png"] {
                 max-width: 100%;
                 height: auto;
             }
@@ -267,6 +297,7 @@
                     margin-right: 5px;
                     color: black;
                 }
+
                     .menu-right ul li a {
                         font-size: 14px;
                         color: black;
@@ -275,6 +306,32 @@
                         margin-right: 5px;
                     }
         }
+
+        .disabled-link {
+            pointer-events: none; /* Tıklanabilirliğini engeller */
+            cursor: default; /* Fareyi normal ok işaretine dönüştürür */
+        }
+
+        /* Geri butonunu stilize et */
+        .back-button {
+            background-color: lightgray;
+            color: black;
+            padding: 10px 20px;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+            .back-button i {
+                margin-right: 10px; /* Ok simgesini metinden biraz uzaklaştırır */
+            }
+
+            .back-button:hover {
+                background-color: darkgray;
+            }
     </style>
 </head>
 <body class="theme-color-3">
@@ -464,14 +521,16 @@
                                     <img alt="" src="/images/moda_celik_logo.jpg" style="width: 100px; height: 73.4px; margin-top: -10px;" />
                                 </a>
                             </div>
-
                             <div class="text-container">
-                                <span>Dikişli Tesisat Boruları</span>
-                                <span class="dot">&bull;</span>
-                                <span>Spiral Kaynaklı Borular</span>
-                                <span class="dot">&bull;</span>
-                                <span>Dikişsiz Borular</span>
-                            </div> 
+                                <div class="row align-items-center justify-content-center text-center">
+                                    <!-- Geri Butonu -->
+                                    <div class="col-12">
+                                        <button id="backButton" onclick="goBack()" class="back-button" style="display: none;">
+                                            <i class="fas fa-arrow-left"></i> Geri
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <div class="menu-right pull-right">
                             <div>
@@ -502,22 +561,22 @@
                             <div class="left-sidebar_center">
                                 <ul class="sm pixelstrap sm-vertical" data-smartmenus-id="17325350710739585" id="sub-menu">
                                     <li>
-                                        <a href="javascript:void(0);" onclick="loadContent('menu_celikboru')"><img alt="" class="img-fluid me-2 rounded-0 rounded-0" src="/svg/pipe.png" />Çelik Boru</a>
+                                        <a href="javascript:void(0);" onclick="loadContent('menu_celikboru')" class="disabled-link" ><img alt="" class="img-fluid me-2 rounded-0 rounded-0" src="/svg/pipe.png" />Çelik Boru</a>
                                     </li>
                                     <li>
-                                        <a href="javascript:void(0);" onclick="loadContent('menu_profil')"><img alt="" class="img-fluid me-2 rounded-0 rounded-0" src="/svg/pipe.png" />Profil</a>
+                                        <a href="javascript:void(0);" onclick="loadContent('menu_profil')" class="disabled-link"><img alt="" class="img-fluid me-2 rounded-0 rounded-0" src="/svg/pipe.png" />Profil - Sac - Hadde</a>
                                     </li>
                                     <li>
-                                        <a href="javascript:void(0);" onclick="loadContent('menu_haddemamulleri')"><img alt="" class="img-fluid me-2 rounded-0 rounded-0" src="/svg/pipe.png" />Hadde Mamülleri</a>
+                                        <a href="javascript:void(0);" onclick="loadContent('menu_haddemamulleri')" class="disabled-link"><img alt="" class="img-fluid me-2 rounded-0 rounded-0" src="/svg/pipe.png" />Plastik Boru</a>
                                     </li>
                                     <li>
-                                        <a href="javascript:void(0);" onclick="loadContent('menu_fittings')"><img alt="" class="img-fluid me-2 rounded-0" src="/svg/fittings.png" />Fittings</a>
+                                        <a href="javascript:void(0);" onclick="loadContent('menu_fittings')" class="disabled-link"><img alt="" class="img-fluid me-2 rounded-0" src="/svg/fittings.png" />Fittings & Vana</a>
                                     </li>
                                     <li>
-                                        <a href="javascript:void(0);" onclick="loadContent('menu_vana')"><img alt="" class="img-fluid me-2 rounded-0" src="/svg/valve.png" />Vana</a>
+                                        <a href="javascript:void(0);" onclick="loadContent('menu_vana')" class="disabled-link"><img alt="" class="img-fluid me-2 rounded-0" src="/svg/valve.png" />Yangın Güvenlik Malzemeleri</a>
                                     </li>
                                     <li>
-                                        <a href="javascript:void(0);" onclick="loadContent('menu_kelepce')"><img alt="" class="img-fluid me-2 rounded-0" src="/svg/clamp.png" />Kelepçe</a>
+                                        <a href="javascript:void(0);" onclick="loadContent('menu_kelepce')" class="disabled-link"><img alt="" class="img-fluid me-2 rounded-0" src="/svg/clamp.png" />Kelepçe</a>
                                     </li>
                                 </ul>
                             </div>
@@ -537,7 +596,13 @@
                     <div class="container-fluid">
                         <div class="service p-0">
                             <div class="row margin-default">
-                                <div><center><img src="/images/modacelikgif.gif" /></center></div>
+                                <div>
+                                    <center>
+                                        <a href="https://www.borusanboru.com/anasayfa" target="_blank" rel="noopener noreferrer">
+                                            <img src="/images/homepage_banner.png" alt="Borusan Boru Anasayfa" />
+                                        </a>
+                                    </center>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -550,7 +615,7 @@
                             <div class="row align-items-center justify-content-center text-center">
                                 <!-- Sol taraf -->
                                 <div class="col-md-5">
-                                    <a class="collection-banner" href="javascript:void(0);" onclick="loadContent('agirlikhesapla')" style="color: black; font-size: 20px;">
+                                    <a class="collection-banner" href="javascript:void(0);" onclick="loadContent('bilgilendirme_agirlik')" style="color: black; font-size: 20px;">
                                         <div>Tesisat Borusu Ağırlık Hesaplama</div>
                                         <img alt="Ağırlık Hesaplama" class="img-fluid blur-up w-25 lazyloaded" src="/images/banner/agirlik.png" />
                                     </a>
@@ -561,15 +626,35 @@
                                 </div>
                                 <!-- Sağ taraf -->
                                 <div class="col-md-5">
-                                    <a href="javascript:void(0);" onclick="loadContent('rakipiskonto')" class="collection-banner" style="color: black; font-size: 20px;">
+                                    <a href="javascript:void(0);" onclick="loadContent('bilgilendirme_rakipistkonto')" class="collection-banner" style="color: black; font-size: 20px;">
                                         <div style="color: black; font-size: 20px;">Tesisat Borusu Rakip İskonto Karşılaştırma</div>
                                         <img class="img-fluid blur-up w-25 lazyloaded" src="/images/banner/yuzde.png" />
                                     </a>
                                 </div>
                             </div>
+                            <!-- Table with 9 columns -->
+                            <div class="row logo-table">
+                                <div class="col-12">
+                                    <table class="table table-bordered">
+                                        <tbody>
+                                            <tr>
+                                                <td><img src="/images/logos/borusan.jpg" alt="Borusan" class="logo-img" /></td>
+                                                <td><img src="/images/logos/trakya_dokum.png" alt="Trakya Dokum" class="logo-img"/></td>
+                                                <td><img src="/images/logos/wavin.png" alt="Wavin" class="logo-img" /></td>
+                                                <td><img src="/images/logos/ayvaz.png" alt="Ayvaz" class="logo-img" /></td>
+                                                <td><img src="/images/logos/sardogan.png" alt="Sardogan" class="logo-img" /></td>
+                                                <td><img src="/images/logos/norm.png" alt="Norm" class="logo-img" /></td>
+                                                <td><img src="/images/logos/hsr.png" alt="HSR" class="logo-img" style="width: 50%"/></td>
+                                                <td><img src="/images/logos/ekincioglu.png" alt="Ekincioglu" class="logo-img" /></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </section>
+
             </div>
             <!-- collection banner end -->
             <!-- footer -->
@@ -583,10 +668,10 @@
                                 <div class="sub-title">
                                     <div class="footer-content">
                                         <ul class="contact-list">
-                                            <li>Kaynarca Mahallesi Sahil Bulvar Caddesi No:65 Pendik/İstanbul</li>
+                                            <li>Kaynarca Mahallesi Sahil Bulvar Caddesi No:65-3 Pendik/İstanbul</li>
                                             <li>Telefon: 0216 206 05 27</li>
                                             <li>E-posta: <a href="iletisim.html" style="text-transform: lowercase;">info@modacelik.com</a></li>
-                                            <li class="last-item"> <b>©2024 Moda Demir Çelik San. ve Tic. A.Ş. | Tüm hakları saklıdır</b></li>
+                                            <li class="last-item"> <b>©2025 Moda Demir Çelik San. ve Tic. A.Ş. | Tüm hakları saklıdır.</b></li>
                                         </ul>
                                     </div>
                                 </div>
@@ -619,8 +704,8 @@
     <script src="/js/theme-setting.js"></script>
     <script src="/js/script.js"></script>
     <script src="/js/custom-slick-animated.js"></script>
-    
-    
+
+
     <script>
         $(window).on('load', function () {
             setTimeout(function () {
@@ -636,17 +721,17 @@
             document.getElementById("search-overlay").style.display = "none";
         }
 
-        function loadContent(page) {
-            fetch(page + '.html')
-                .then(response => response.text())
-                .then(html => {
-                    document.getElementById('content').innerHTML = html;
-                })
-                .catch(error => {
-                    console.error('Bir hata oluştu: ', error);
-                    document.getElementById('content').innerHTML = "<p>İçerik yüklenirken bir sorun oluştu.</p>";
-                });
-        }
+        //function loadContent(page) {
+        //    fetch(page + '.html')
+        //        .then(response => response.text())
+        //        .then(html => {
+        //            document.getElementById('content').innerHTML = html;
+        //        })
+        //        .catch(error => {
+        //            console.error('Bir hata oluştu: ', error);
+        //            document.getElementById('content').innerHTML = "<p>İçerik yüklenirken bir sorun oluştu.</p>";
+        //        });
+        //}
 
         function calculateWeight(input) {
             const row = input.closest('tr');
@@ -831,7 +916,7 @@
                     console.error('Hata:', error);
                 });
         }
-        /**/ 
+        /**/
 
         function updateTable() {
             const selectedValue = document.getElementById('pipe-type').value;
@@ -874,7 +959,7 @@
             const priceCell = rowToShow ? rowToShow.cells[3] : null; // Eğer rowToShow var ise 4. sütunu al
 
             if (priceCell) {
-                // Get the data-* attributes (Borusan, Çayırova, Tosçelik) from the corresponding <td> element               
+                // Get the data-* attributes (Borusan, Çayırova, Tosçelik) from the corresponding <td> element
                 const borusanValue = priceCell.getAttribute('data-borusan');
                 const cayirovaValue = priceCell.getAttribute('data-cayirova');
                 const toscelikValue = priceCell.getAttribute('data-toscelik');
@@ -935,7 +1020,7 @@
             const rowToShow = window.selectedRow;
             const priceCell = rowToShow.cells[3]; // Assuming the prices are in the 4th column (index 3)
 
-            console.log("Selected Price for " + selectedMarka );
+            console.log("Selected Price for " + selectedMarka);
 
             const borusanValue = priceCell.getAttribute('data-borusan');
             const cayirovaValue = priceCell.getAttribute('data-cayirova');
@@ -959,7 +1044,7 @@
 
             // If you want to display the selected price in an input field, you can do it like this:
             document.getElementById('marka2-brut').setAttribute('data-price', selectedPrice);
-           
+
             // Marka 2 iskonto hesaplama
             const marka2Discount = (100 * (1 - storedNetPrice / selectedPrice));
             // Marka 2 iskonto sonuçlarını tabloya yaz
@@ -973,20 +1058,59 @@
             }
         }
 
-        // Sağ tık engelleme
-        document.addEventListener('contextmenu', (e) => e.preventDefault());
+        const historyStack = [];
 
-        // Kopyalama engelleme
-        document.addEventListener('copy', (e) => e.preventDefault());
+        function loadContent(page) {
+            const contentDiv = document.getElementById('content');
+            const backButton = document.getElementById('backButton');
 
-        // Geliştirici araçlarını engelleme
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) || (e.ctrlKey && e.key === 'U')) {
-                e.preventDefault();
+            if (contentDiv.innerHTML.trim() !== '') {
+                historyStack.push(contentDiv.innerHTML);
+                backButton.style.display = 'inline-block'; // Butonu göster
             }
-        });
 
-        
+            fetch(page + '.html')
+                .then(response => response.text())
+                .then(html => {
+                    contentDiv.innerHTML = html;
+                })
+                .catch(error => {
+                    console.error('Bir hata oluştu: ', error);
+                    contentDiv.innerHTML = "<p>İçerik yüklenirken bir sorun oluştu.</p>";
+                });
+        }
+
+        function goBack() {
+            const backButton = document.getElementById('backButton');
+
+            if (historyStack.length > 0) {
+                const previousContent = historyStack.pop();
+                document.getElementById('content').innerHTML = previousContent;
+
+                // Eğer history boş kaldıysa butonu gizle
+                if (historyStack.length === 0) {
+                    backButton.style.display = 'none';
+                }
+            } else {
+                console.log("Geri gidilecek içerik yok.");
+                backButton.style.display = 'none';
+            }
+        }
+
+        // Sağ tık engelleme
+        //document.addEventListener('contextmenu', (e) => e.preventDefault());
+
+        //// Kopyalama engelleme
+        //document.addEventListener('copy', (e) => e.preventDefault());
+
+        //// Geliştirici araçlarını engelleme
+        //document.addEventListener('keydown', (e) => {
+        //    if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) || (e.ctrlKey && e.key === 'U')) {
+        //        e.preventDefault();
+        //    }
+        //});
+
+
 
     </script>
 </body>
