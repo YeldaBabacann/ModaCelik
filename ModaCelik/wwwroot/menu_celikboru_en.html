@@ -1,0 +1,75 @@
+﻿<style>
+    footer.footer-light {
+        margin-top: 147px;
+    }
+    table {
+        font-size: 14px;
+        font-family: Arial, sans-serif;
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 105px;
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        text-align: left;
+        padding: 8px;
+    }
+
+    th {
+        background-color: #f4f4f4;
+        font-weight: bold;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    .highlight {
+        background-color: #F4F5CD;
+        font-weight: bold;
+    }
+
+    /* Responsive styling */
+    @media screen and (max-width: 768px) {
+        table {
+            width: 100%;
+            display: block;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        th, td {
+            white-space: nowrap;
+            font-size: 12px; /* Smaller font size for mobile */
+            padding: 6px; /* Reduce padding for smaller screens */
+        }
+
+        td {
+            word-wrap: break-word;
+        }
+
+        .highlight {
+            font-size: 13px; /* Adjust font size for highlighted cells */
+        }
+
+        /* Optional: Adjust the table container for very small screens */
+        .table-container {
+            overflow-x: auto;
+            margin: 0 10px;
+        }
+    }
+
+    /* For very small screens (phones in portrait mode) */
+    @media screen and (max-width: 480px) {
+        th, td {
+            font-size: 10px; /* Further reduce font size */
+            padding: 4px; /* Further reduce padding */
+        }
+    }
+</style>
+
+<!-- Wrap the table in a div for better handling on small screens -->
+<div class="table-container">
+    <img src="/images/pipes.jpg"/>
+</div>

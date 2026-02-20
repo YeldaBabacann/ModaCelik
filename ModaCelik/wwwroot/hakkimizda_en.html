@@ -1,0 +1,182 @@
+﻿<style>
+    /* İçerik kısmı için stil */
+    .inner-content {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        color: #333;
+        text-align: center;
+    }
+
+    /* Başlık stilleri sadece içeriğe özgü */
+    .title {
+        font-size: 60px;
+        font-weight: bold;
+        margin: 20px 0;
+    }
+
+    .subtitle {
+        font-size: 30px;
+        margin: 10px 0;
+    }
+
+    /* Görsellerin düzeni */
+    .content img {
+        width: 100%;
+        max-width: 600px;
+        height: auto;
+        margin: 20px 0;
+    }
+
+    /* Paragraf metni düzeni */
+    .paragraph {
+        font-size: 18px;
+        margin: 20px;
+        padding: 0 10%;
+    }
+
+    /* LinkedIn ikonunun boyutu */
+    .linkedin {
+        width: 20px; /* Görselin boyutunu ayarlayın */
+        height: 20px; /* Görselin boyutunu ayarlayın */
+        vertical-align: middle; /* Yazı ile hizalama */
+    }
+
+    /* Çift alt çizgi stilleri */
+    .double-underline {
+        position: relative;
+        display: inline-block;
+        background-image: url('/images/background.jpg'); /* Görselin yolu */
+        background-repeat: no-repeat;
+        background-size: cover; /* Görselin boyutunu ayarlar */
+        padding: 5px 10px; /* Yazı ile arka plan arasında boşluk */
+    }
+
+        .double-underline::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -2px; /* İlk çizginin altına yerleştirir */
+            border-bottom: 2px solid black; /* Çizgi kalınlığı */
+        }
+
+        .double-underline::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -6px; /* İkinci çizgiyi biraz daha aşağı koyar */
+            border-bottom: 2px solid black;
+        }
+
+    /* Responsive stil */
+    @media screen and (max-width: 768px) {
+        .title {
+            font-size: 40px; /* Başlık boyutunu küçült */
+        }
+
+        .subtitle {
+            font-size: 22px; /* Alt başlık boyutunu küçült */
+        }
+
+        .content img {
+            max-width: 100%; /* Görselleri ekran boyutuna göre küçült */
+            margin: 10px 0;
+        }
+
+        .paragraph {
+            font-size: 16px; /* Paragraf yazı boyutunu küçült */
+            padding: 0 5%;
+        }
+
+        .linkedin {
+            width: 15px; /* LinkedIn ikonunu daha küçük yap */
+            height: 15px;
+        }
+    }
+
+    @media screen and (max-width: 480px) {
+        .title {
+            font-size: 30px; /* Başlık boyutunu çok küçük ekranlar için daha da küçült */
+        }
+
+        .subtitle {
+            font-size: 18px; /* Alt başlık boyutunu çok küçük ekranlar için küçült */
+        }
+
+        .content img {
+            max-width: 100%; /* Görselleri tamamen ekran boyutuna uyacak şekilde küçült */
+            margin: 5px 0;
+        }
+
+        .paragraph {
+            font-size: 14px; /* Paragraf yazı boyutunu daha da küçült */
+            padding: 0 3%;
+        }
+
+        .linkedin {
+            width: 12px; /* LinkedIn ikonunun boyutunu küçült */
+            height: 12px;
+        }
+    }
+</style>
+
+<div class="container-fluid p-0-xl">
+    <div class="inner-content">
+        <br /><br /><br />
+        <div class="subtitle">A Legacy of Expertise, A Vision for Excellence</div>
+
+        <div class="paragraph">
+            Established in <b>2024</b>, Moda Çelik was founded on more than a decade of deep-rooted industry expertise. Our founders, <a href="https://www.linkedin.com/in/an%C4%B1l-babacan-29156a56/" target="_blank" style="color: black; font-weight: bold; text-decoration: none;">
+                <u> Anıl Babacan</u> <img class="linkedin" src="/images/logos/linkedin.jpg" alt="LinkedIn">
+            </a> and <a href="https://www.linkedin.com/in/orhan-f%C4%B1rat-01a632340/" target="_blank" style="color: black; font-weight: bold; text-decoration: none;">
+                <u>Orhan Fırat</u> <img class="linkedin" src="/images/logos/linkedin.jpg" alt="LinkedIn">
+            </a>, bring a unique synergy to the market. With a strong corporate background at industry giant <b>Borusan Pipe</b>, combined with extensive experience within major distribution networks, they have spent years mastering the field through active, on-site sales and strategic management.
+
+            <br />
+            <br /> <br />
+            <img src="/images/tren.jpeg">
+
+            <br /> <br />
+            <b>The Story Behind Our Name: From MODA to the World</b>
+            <br />
+            The name "<b>MODA</b>" carries a special meaning for us. Long-time colleagues and close friends, Anıl and Orhan, first decided to establish this company while enjoying tea at a seaside tea garden in <b>Moda, Kadıköy, ISTANBUL</b>—one of the world’s most beautiful and prestigious districts.
+
+            Beyond being the birthplace of our company, <b>MODA</b> symbolizes the "<b>classy and premium service</b>" we strive to provide. We believe that no other name could better represent the elegance, reliability, and high standards that define our business approach.
+
+            <br />      <br />      <br />
+            <div class="subtitle">Rapid Growth & Global Reach</div>
+
+            In its very first year (2025), Moda Çelik achieved an outstanding sales turnover exceeding <b>$1.5 million</b>, a testament to the trust our clients place in us. To date, we have proudly served <b>over 100 domestic and international customers</b>. Our commitment to excellence has allowed us to contribute significantly to <b>Türkiye</b>’s exports, delivering high-quality products to <b>numerous destinations worldwide.</b>.
+
+            <br />      <br />      <br />
+            <div class="subtitle">Our Expertise: More Than Just Pipes</div>
+
+            While our core specialization lies in <b>carbon steel pipes</b>—proudly representing the <b>Borusan Pipe</b> brand—we offer a comprehensive range of materials for the construction and mechanical installation sectors. Our diverse inventory ensures a seamless experience for our clients, providing everything from <b>fittings and valves to pipe clamps and fasteners</b>, and even <b>industrial coatings</b>.
+
+            <br />      <br />      <br />
+            <div class="subtitle">24/7 Service: Excellence in Logistics</div>
+
+            Operating from a massive <b>3,500-square-meter warehouse</b>, Moda Çelik redefines accessibility in the industry. We understand that construction sites never sleep and urgent needs can arise at any moment.
+
+            <div>• Standard Service:</div>9:00 AM to 6:00 PM.
+            <div>• The Moda Çelik Difference:</div> With our <b>on-site night personnel</b>, we offer <b>24-hour delivery</b> for scheduled orders. This makes us the largest firm in the sector to provide around-the-clock service to meet the urgent demands of active jobsites.
+            <br />      <br />      <br />
+            <div class="subtitle">Our Commitment</div>
+            At Moda Çelik, our rapid growth is fueled by a <b>customer-centric approach</b> and a dedication to sustainable success. We don't just supply materials; we provide the reliability and speed that keep your projects moving forward.
+
+            <br /><br /><br />
+
+            <img src="/images/depo.jpg" alt="Moda Çelik Görseli" style="max-width: 300px; height: auto; ">
+            <img src="/images/depo2.jpg" alt="Moda Çelik Görseli" style="max-width: 300px; max-height: 400px; ">
+            <br />
+
+            <br><br>
+            <p class="paragraph" style="font-size:16px">
+                To be the latest “Moda” in the Iron & Steel industry, with a <b>3,500 m² warehouse</b>, <span class="double-underline"><a href="javascript:void(0);" onclick="loadContent('iletisim_en')" style="color: black; text-decoration: none;">click here</a></span>
+            </p>
+        </div>
+    </div>
+</div>

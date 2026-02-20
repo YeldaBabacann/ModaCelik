@@ -342,6 +342,101 @@
             .back-button:hover {
                 background-color: darkgray;
             }
+
+        .top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            color: #000;
+        }
+
+        /* TR EN */
+        .lang-switch {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* WRAPPER → hover buraya */
+        .hamburger-wrapper {
+            position: relative;
+        }
+
+        /* Hamburger icon */
+        .hamburger-menu {
+            width: 22px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+            .hamburger-menu span {
+                display: block;
+                height: 2px;
+                background: #000;
+                margin: 4px 0;
+            }
+
+        /* Açılan Menü */
+        .dropdown-menu {
+            position: absolute;
+            top: 28px;
+            right: 0;
+            list-style: none;
+            padding: 6px 0;
+            margin: 0;
+            background: #fff;
+            border: 1px solid #ddd;
+            min-width: 170px;
+            display: none;
+            z-index: 999;
+        }
+
+            /* ⬇️ YAN YANA SORUNUNU KESİN ÇÖZER */
+            .dropdown-menu li {
+                display: block !important;
+                float: none !important;
+                width: 100%;
+            }
+
+                .dropdown-menu li a {
+                    display: block;
+                    padding: 10px 16px;
+                    font-size: 13px;
+                    color: #000;
+                    text-decoration: none;
+                }
+
+                    .dropdown-menu li a:hover {
+                        background: #f2f2f2;
+                    }
+
+        /* 🔥 Hover wrapper'dayken açık kalır */
+        .hamburger-wrapper:hover .dropdown-menu {
+            display: block;
+        }
+
+        .hamburger-wrapper::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 100%;
+            height: 12px; /* boşluğu doldurur */
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center; /* yatay ortalama */
+            align-items: center; /* dikey ortalama (gerekirse) */
+            gap: 30px; /* logolar arası boşluk */
+            margin: 20px 0;
+        }
+
+            .logo-container img {
+                width: 120px; /* istediğin kadar küçültebilirsin */
+                height: auto;
+            }
     </style>
 </head>
 <body class="theme-color-3">
@@ -542,17 +637,33 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="menu-right pull-right">
-                            <div>
-                                <div class="menu-right">
-                                    <ul>
-                                        <li><a href="javascript:void(0);" onclick="loadContent('hakkimizda')">HAKKIMIZDA</a></li>
-                                        <li><a href="javascript:void(0);" onclick="loadContent('kvkk')">KVKK</a></li>
-                                        <li><a href="javascript:void(0);" onclick="loadContent('iletisim')">İLETİŞİM</a></li>
-                                    </ul>
+                        <!--
+       sağ menü start
+    -->
+                        <div class="top-bar-right">
+                            <div class="lang-switch">
+                                <span><a href="index.html">TÜRKÇE</a></span>
+                                <span><a href="index_en.html">ENGLISH</a></span>
+                            </div>
+
+                            <div class="hamburger-wrapper">
+                                <div class="hamburger-menu">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
                                 </div>
+
+                                <ul class="dropdown-menu">
+                                    <li><a href="javascript:void(0);" onclick="loadContent('hakkimizda')">HAKKIMIZDA</a></li>
+                                    <li><a href="javascript:void(0);" onclick="loadContent('kvkk')">KVKK</a></li>
+                                    <li><a href="javascript:void(0);" onclick="loadContent('iletisim')">İLETİŞİM</a></li>
+                                </ul>
                             </div>
                         </div>
+
+                        <!--
+        sağ menü end
+    -->
                     </div>
                 </div>
             </div>
@@ -609,7 +720,7 @@
                             <div class="row margin-default">
                                 <div>
                                     <center>
-                                        <a href="https://www.borusanboru.com/anasayfa" target="_blank" rel="noopener noreferrer">
+                                        <a href="https://borusanboru.com/" target="_blank" rel="noopener noreferrer">
                                             <img src="/images/homepage_banner.png" alt="Borusan Boru Anasayfa" />
                                         </a>
                                     </center>
@@ -643,6 +754,12 @@
                                     </a>
                                 </div>
                             </div>
+                          
+                                          <div class="logo-container">
+                                              <img src="/images/logos/cib.png" alt="cib logo"> 
+                                              <img src="/images/logos/tim.jpg" alt="tim logo">
+                                          </div>
+
                             <!-- Table with 9 columns -->
                             <div class="row logo-table">
                                 <div class="col-12">
@@ -650,12 +767,12 @@
                                         <tbody>
                                             <tr>
                                                 <td><img src="/images/logos/borusan.jpg" alt="Borusan" class="logo-img" /></td>
-                                                <td><img src="/images/logos/trakya_dokum.png" alt="Trakya Dokum" class="logo-img"/></td>
+                                                <td><img src="/images/logos/trakya_dokum.png" alt="Trakya Dokum" class="logo-img" /></td>
                                                 <td><img src="/images/logos/wavin.png" alt="Wavin" class="logo-img" /></td>
                                                 <td><img src="/images/logos/ayvaz.png" alt="Ayvaz" class="logo-img" /></td>
                                                 <td><img src="/images/logos/sardogan1.png" alt="Sardogan" class="logo-img" /></td>
                                                 <td><img src="/images/logos/norm1.png" alt="Norm" class="logo-img" /></td>
-                                                <td><img src="/images/logos/hsr.png" alt="HSR" class="logo-img" style="width: 50%"/></td>
+                                                <td><img src="/images/logos/hsr.png" alt="HSR" class="logo-img" style="width: 50%" /></td>
                                                 <td><img src="/images/logos/logoocaklar.png" alt="Ocaklar" class="logo-img" /></td>
                                             </tr>
                                         </tbody>
@@ -682,7 +799,7 @@
                                             <li>Kaynarca Mahallesi Sahil Bulvar Caddesi No:65-3 Pendik/İstanbul</li>
                                             <li>Telefon: 0216 212 57 82</li>
                                             <li>E-posta: <a href="iletisim.html" style="text-transform: lowercase;">info@modacelik.com</a></li>
-                                            <li class="last-item"> <b>©2025 Moda Demir Çelik San. ve Tic. A.Ş. | Tüm hakları saklıdır.</b></li>
+                                            <li class="last-item"> <b>©2026 Moda Demir Çelik San. ve Tic. A.Ş. | Tüm hakları saklıdır.</b></li>
                                         </ul>
                                     </div>
                                 </div>
@@ -1108,18 +1225,18 @@
             }
         }
 
-         //Sağ tık engelleme
-        document.addEventListener('contextmenu', (e) => e.preventDefault());
+        // //Sağ tık engelleme
+        //document.addEventListener('contextmenu', (e) => e.preventDefault());
 
-        ////// Kopyalama engelleme
-        document.addEventListener('copy', (e) => e.preventDefault());
+        //////// Kopyalama engelleme
+        //document.addEventListener('copy', (e) => e.preventDefault());
 
-        //// Geliştirici araçlarını engelleme
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) || (e.ctrlKey && e.key === 'U')) {
-                e.preventDefault();
-            }
-        });
+        ////// Geliştirici araçlarını engelleme
+        //document.addEventListener('keydown', (e) => {
+        //    if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) || (e.ctrlKey && e.key === 'U')) {
+        //        e.preventDefault();
+        //    }
+        //});
     </script>
 </body>
 </html>

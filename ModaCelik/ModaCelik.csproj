@@ -10,10 +10,15 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <Content Remove="wwwroot\index_en.html" />
+	</ItemGroup>
+
+	<ItemGroup>
 	  <Content Include="HomeController.cs" />
 	</ItemGroup>
 
 	<ItemGroup>
+	  <None Include="wwwroot\index_en.html" />
 	  <None Include="wwwroot\index.html" />
 	  <None Include="wwwroot\rakipiskonto.html" />
 	</ItemGroup>
