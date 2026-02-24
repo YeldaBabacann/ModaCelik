@@ -8,7 +8,7 @@
     <meta content="multikart" name="author" />
     <link href="/images/vegetables-3/favicon.png" rel="icon" type="image/x-icon" />
     <link href="/images/vegetables-3/favicon.ico" rel="shortcut icon" type="image/x-icon" />
-    <title>Moda Demir Çelik San. ve Tic. A.Ş.</title>
+    <title>MODA ÇELİK: YOUNG. FERROUS. FUTURE.</title>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-B1BDGQWW2H"></script>
@@ -445,6 +445,30 @@
                 width: 120px; /* istediğin kadar küçültebilirsin */
                 height: auto;
             }
+
+        .motto {
+            /* Kalın ve Altın Sarısı Stili */
+            font-weight: bold;
+            color: #FFD700; /* Klasik Altın Rengi */
+            font-size: 30px; /* İsteğe bağlı boyut */
+            text-transform: uppercase; /* Daha kurumsal bir görünüm için */
+            /* Opsiyonel: Daha gerçekçi bir altın efekti için gradient */
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Mobil Versiyonda Gizleme (768px altı cihazlar için) */
+        @media (max-width: 767px) {
+            .motto {
+                display: none;
+            }
+        }
+
+        .highlight-yellow {
+            background-color: yellow !important;
+            font-weight: bold; /* Opsiyonel: Yazıyı daha belirgin yapar */
+        }
     </style>
 </head>
 <body class="theme-color-3">
@@ -648,10 +672,11 @@
                         <!--
        sağ menü start
     -->
+                        <div class="motto">Young. &nbsp;&nbsp;Ferrous. &nbsp;&nbsp;Future.</div>
                         <div class="top-bar-right">
                             <div class="lang-switch">
                                 <span><a href="index.html">TURKISH</a></span>
-                                <span><a href="index_en.html">ENGLISH</a></span>
+                                <span><a href="index_en.html"><b>ENGLISH</b></a></span>
                             </div>
 
                             <div class="hamburger-wrapper">
@@ -663,8 +688,9 @@
 
                                 <ul class="dropdown-menu">
                                     <li><a href="javascript:void(0);" onclick="loadContent('hakkimizda_en')">About Us</a></li>
+                                    <li><a href="javascript:void(0);" onclick="loadContent('sirket_profili_en')">Company Profile</a></li>
                                     <li><a href="javascript:void(0);" onclick="loadContent('kvkk_en')">Data Protection & Privacy Policy</a></li>
-                                    <li><a href="javascript:void(0);" onclick="loadContent('iletisim_en')">Contact Us</a></li>
+                                    <li><a href="javascript:void(0);" onclick="loadContent('iletisim_en')" class="highlight-yellow">Contact Us</a></li>
                                     <li><a href="javascript:void(0);" onclick="loadContent('faq_en')">FAQ</a></li>
                                 </ul>
                             </div>
@@ -692,7 +718,7 @@
                             <div class="left-sidebar_center">
                                 <ul class="sm pixelstrap sm-vertical" data-smartmenus-id="17325350710739585" id="sub-menu">
                                     <li>
-                                        <a href="javascript:void(0);" onclick="loadContent('menu_celikboru_en')" style="color: yellow;"><img alt="" class="img-fluid me-2 rounded-0 rounded-0" src="/svg/pipe.png" />Steel Pipes</a>
+                                        <a href="javascript:void(0);" onclick="loadContent('menu_celikboru_en')" style="color: yellow;"><img alt="" class="img-fluid me-2 rounded-0 rounded-0" src="/svg/pipe.png" /><b>Steel Pipes</b></a>
                                     </li>
                                     <li>
                                         <a href="javascript:void(0);" onclick="loadContent('menu_profil_en')" class="disabled-link"><img alt="" class="img-fluid me-2 rounded-0 rounded-0" src="/svg/pipe.png" />Profiles, Sheets & Rolled Steel Products</a>

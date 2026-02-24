@@ -8,7 +8,7 @@
     <meta content="multikart" name="author" />
     <link href="/images/vegetables-3/favicon.png" rel="icon" type="image/x-icon" />
     <link href="/images/vegetables-3/favicon.ico" rel="shortcut icon" type="image/x-icon" />
-    <title>Moda Demir Çelik San. ve Tic. A.Ş.</title>
+    <title>MODA ÇELİK: YOUNG. FERROUS. FUTURE.</title>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-B1BDGQWW2H"></script>
@@ -437,6 +437,25 @@
                 width: 120px; /* istediğin kadar küçültebilirsin */
                 height: auto;
             }
+
+        .motto {
+            /* Kalın ve Altın Sarısı Stili */
+            font-weight: bold;
+            color: #FFD700; /* Klasik Altın Rengi */
+            font-size: 30px; /* İsteğe bağlı boyut */
+            text-transform: uppercase; /* Daha kurumsal bir görünüm için */
+            /* Opsiyonel: Daha gerçekçi bir altın efekti için gradient */
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Mobil Versiyonda Gizleme (768px altı cihazlar için) */
+        @media (max-width: 767px) {
+            .motto {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body class="theme-color-3">
@@ -640,10 +659,12 @@
                         <!--
        sağ menü start
     -->
+
+                        <div class="motto">Young. &nbsp;&nbsp;Ferrous. &nbsp;&nbsp;Future.</div>
                         <div class="top-bar-right">
                             <div class="lang-switch">
                                 <span><a href="index.html">TÜRKÇE</a></span>
-                                <span><a href="index_en.html">ENGLISH</a></span>
+                                <span><a href="index_en.html"><b>ENGLISH</b></a></span>
                             </div>
 
                             <div class="hamburger-wrapper">
