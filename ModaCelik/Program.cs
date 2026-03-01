@@ -25,5 +25,6 @@ app.MapControllerRoute(
 
 // Eğer doğrudan index.html'e yönlendirme yapmak isterseniz
 app.MapGet("/", () => Results.Redirect("/index.html"));
-
+app.UseDefaultFiles(); // index.html gibi dosyaları otomatik bulur
+app.UseStaticFiles();  // wwwroot klasörünü dışarı açar
 app.Run();

@@ -2,7 +2,7 @@
 <head>
     <meta content="text/html; charset=utf-8" http-equiv="Content-Type" />
     <meta content="IE=edge" http-equiv="X-UA-Compatible" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta content="multikart" name="description" />
     <meta content="multikart" name="keywords" />
     <meta content="multikart" name="author" />
@@ -376,14 +376,17 @@
         .hamburger-menu {
             width: 22px;
             height: 16px;
+            display: flex; /* Flex kullanarak hizalamayı garantiye alalım */
+            flex-direction: column;
+            justify-content: space-between;
             cursor: pointer;
         }
 
             .hamburger-menu span {
                 display: block;
+                width: 100%; /* Genişlik mutlaka olmalı */
                 height: 2px;
-                background: #000;
-                margin: 4px 0;
+                background-color: #000; /* Çizgi rengi */
             }
 
         /* Açılan Menü */
@@ -690,7 +693,7 @@
                                 <ul class="dropdown-menu">
                                     <li><a href="javascript:void(0);" onclick="loadContent('hakkimizda_en')">About Us</a></li>
                                     <li>
-                                        <a href="/ModaCelikCatalogue.pdf" download="ModaCelikCatalogue.pdf" class="highlight-yellow">
+                                       <a href="/ModaCelikCatalogue.pdf" target="_blank" class="highlight-yellow">
                                             PRODUCT CATALOGUE
                                         </a>
                                     </li>

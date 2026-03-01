@@ -2,36 +2,17 @@
 
 	<PropertyGroup>
 		<TargetFramework>net6.0</TargetFramework>
-		<AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
 		<StartUrl>Index.html</StartUrl>
-		<OutputType>Exe</OutputType>
-		<UserSecretsId>b8e0d6c3-389b-4379-8385-8d44d0dc74a3</UserSecretsId>
-		<DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
 	</PropertyGroup>
 
 	<ItemGroup>
-	  <Content Remove="wwwroot\index_en.html" />
+		<Content Update="wwwroot\**\*.html">
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+		</Content>
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Content Include="HomeController.cs" />
-	</ItemGroup>
-
-	<ItemGroup>
-	  <None Include="wwwroot\index_en.html" />
-	  <None Include="wwwroot\index.html" />
-	  <None Include="wwwroot\rakipiskonto.html" />
-	</ItemGroup>
-
-	<ItemGroup>
-	  <Folder Include="wwwroot\images\logos\" />
-	  <Folder Include="wwwroot\images\banner\" />
-	  <Folder Include="wwwroot\fonts\" />
-	  <Folder Include="wwwroot\svg\" />
-	</ItemGroup>
-
-	<ItemGroup>
-	  <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.21.0" />
+		<PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.21.0" />
 	</ItemGroup>
 
 </Project>
